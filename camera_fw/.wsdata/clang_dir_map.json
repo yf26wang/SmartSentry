@@ -1,0 +1,13 @@
+{
+  "workspaceRoot": "C:\\Users\\georg\\vitis\\SmartSentry\\camera_fw",
+  "mapping": {
+    "demo\\vitis\\background_subtractor_mog2\\bg_sub.hpp": "demo\\vitis\\background_subtractor_mog2",
+    "D:\\design_project-code\\SmartSentry\\camera_fw\\vitis\\subtract_test\\xf_cv_subtract.cpp": "demo\\vitis\\subtract_test",
+    "D:\\design_project-code\\SmartSentry\\camera_fw\\vitis\\subtract_test\\captured_frames": "demo\\vitis\\background_subtractor_mog2",
+    "demo\\vitis\\subtract_test\\test.hpp": "demo\\vitis\\subtract_test",
+    "D:\\design_project-code\\SmartSentry\\camera_fw\\vitis\\background_subtractor_mog2\\bg_sub.cpp": "demo\\vitis\\background_subtractor_mog2",
+    "D:\\design_project-code\\SmartSentry\\camera_fw\\vitis\\subtract_test\\xf_cv_subtract.hpp": "demo\\vitis\\subtract_test",
+    "demo\\vitis\\subtract_test\\main.cpp": "demo\\vitis\\subtract_test",
+    "demo\\vitis\\background_subtractor_mog2\\bg_sub_tb.cpp": "demo\\vitis\\background_subtractor_mog2"
+  }
+}

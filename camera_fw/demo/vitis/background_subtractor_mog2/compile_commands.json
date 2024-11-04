@@ -1,6 +1,6 @@
 [
   {
-    "directory": "C:\\Users\\georg\\vitis\\SmartSentry\\camera_fw\\vitis\\background_subtractor_mog2",
+    "directory": "C:\\Users\\georg\\vitis\\SmartSentry\\camera_fw\\demo\\vitis\\background_subtractor_mog2",
     "arguments": [
       "C:\\Xilinx\\Vitis_HLS\\2024.1\\vcxx\\libexec\\clang++.exe",
       "-fhls",
@@ -12,15 +12,15 @@
     "file": "D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.cpp"
   },
   {
-    "directory": "C:\\Users\\georg\\vitis\\SmartSentry\\camera_fw\\vitis\\background_subtractor_mog2",
+    "directory": "C:\\Users\\georg\\vitis\\SmartSentry\\camera_fw\\demo\\vitis\\background_subtractor_mog2",
     "arguments": [
       "C:\\Xilinx\\Vitis_HLS\\2024.1\\vcxx\\libexec\\clang++.exe",
       "-fhls-tb",
       "-hls-sim-headers-dir=C:\\Xilinx\\Vitis_HLS\\2024.1\\include",
       "-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14",
       "-c",
-      "C:\\Users\\georg\\vitis\\SmartSentry\\camera_fw\\vitis\\background_subtractor_mog2\\bg_sub_tb.cpp"
+      "C:\\Users\\georg\\vitis\\SmartSentry\\camera_fw\\demo\\vitis\\background_subtractor_mog2\\bg_sub_tb.cpp"
     ],
-    "file": "C:\\Users\\georg\\vitis\\SmartSentry\\camera_fw\\vitis\\background_subtractor_mog2\\bg_sub_tb.cpp"
+    "file": "C:\\Users\\georg\\vitis\\SmartSentry\\camera_fw\\demo\\vitis\\background_subtractor_mog2\\bg_sub_tb.cpp"
   }
 ]
