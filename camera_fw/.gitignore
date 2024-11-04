@@ -18,3 +18,9 @@
 .peers.ini
 .repo.yaml
 .vitisWorkspace.json
+
+*.jou
+**/.cache
+**/build
+**/gen_bsp
+**/.rigel_lopper_temp_platform
