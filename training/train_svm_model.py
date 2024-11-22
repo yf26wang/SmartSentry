@@ -42,11 +42,14 @@ def train_svm_model(train_folder):
     print("Training SVM model...")
     svm_model = Pipeline([
         ('scaler', StandardScaler()),
-        ('svc', SVC(kernel='linear', probability=True))
+        ('svc', SVC(kernel='rbf', probability=True, C=1.0))
     ])
     svm_model.fit(X_train, y_train)
 
     model_filename = 'face_recognition_svm_model.pkl'
+
+    if os.path.exists(model_filename):
+        os.remove(model_filename)
     joblib.dump(svm_model, model_filename)
     print(f"SVM model saved as {model_filename}")
 

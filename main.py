@@ -6,6 +6,7 @@ from evaluation.test_model import *
 from evaluation.test_svm_model import *
 from evaluation.test_svm_model_with_unknowns import *
 from evaluation.test_svm_model_on_single_image import *
+from training.train_random_forest_model import *
 
 # set this FLAG for different mode
 # Data-Processing: 0
@@ -17,14 +18,19 @@ FLAG = 2
 PATH_TO_VIDEO = "datasets/videos/Joe 1080_1920 60fps BackCam.MOV"
 
 # set this to name of the person
-NAME = "george"
+NAME = "Yifei"
 
 # Set this to the path of the datasets
 TRAIN_FOLDER = os.path.join(ROOT_DIR, "datasets/processed/train")
-TEST_FOLDER = os.path.join(ROOT_DIR, "datasets/random_test/Xavier")
+TEST_FOLDER = os.path.join(ROOT_DIR, "datasets/random_test/MarkCrowley")
 UNKNOWN_FOLDERS = [
     os.path.join(ROOT_DIR, "datasets/random_test/Xavier"),
-    os.path.join(ROOT_DIR, "datasets/processed/train/george")
+    os.path.join(ROOT_DIR, "datasets/random_test/George"),
+    os.path.join(ROOT_DIR, "datasets/random_test/Justin"),
+    os.path.join(ROOT_DIR, "datasets/random_test/joe"),
+    os.path.join(ROOT_DIR, "datasets/random_test/yifei"),
+    os.path.join(ROOT_DIR, "datasets/random_test/MarkCrowley"),
+
     # os.path.join(ROOT_DIR, "datasets/random_test/joe"),
 
     # os.path.join(ROOT_DIR, "datasets/random_test/yifei")
@@ -37,7 +43,7 @@ UNKNOWN_FOLDERS = [
 # IMAGE_PATH = "datasets/processed/val/Joe/face_0000_2.png" # [familiar - correct this is not training data]
 # IMAGE_PATH = "datasets/processed/train/Jack/face_0000_0.png" # [familiar - correct this training data]
 # IMAGE_PATH = "datasets/random_test/image_js.png"
-IMAGE_PATH = "datasets/random_test/face_1_142.jpg"
+IMAGE_PATH = "datasets/random_test/image copy 8.png"
 # incorrect
 # IMAGE_PATH = "datasets/random_test/face_1.jpg" # [stranger - incorrect this is me]
 # IMAGE_PATH = "datasets/random_test/flip.png" [stranger - incorrect this is me]
@@ -54,6 +60,7 @@ SVM_MODEL_NAME = "one_class_svm_model_GJ.pkl"
 CLASS_LABELS = ['George', 'Justin']
 SCALER_NAME = 'scaler_GJ.pkl'
 MODEL_FILENAME = "face_recognition_svm_model.pkl"
+MODEL_FILENAME_RF = 'face_recognition_rf_model.pkl'
 
 # NOTE: to test the flow WITHOUT analysing video, create a sub-folder, raw, under datasets,
 # add two subfolders called jack and bob, and put two images in each of jack and bob
@@ -80,7 +87,7 @@ if FLAG == 0:
     # (if doing the test according to note, comment this out)
     # TODO: Try Upperbody detection, YuNet and YOLO for face detection
     # extract(PATH_TO_VIDEO, 1, NAME)
-    extract_faces_from_folders(ROOT_DIR, thread_num="1")
+    # extract_faces_from_folders(ROOT_DIR, thread_num="1")
 
     # 3. Apply transform. For every pic, generate 5 more pictures with transform.
     # Shuffle these pictures and split into dir/train/"name", dir/val/"name",
@@ -97,6 +104,7 @@ elif FLAG == 1:
     ## TODO: Add training for SVM
 
     # train_svm_model()
+    # train_random_forest_model(TRAIN_FOLDER)
     train_svm_model(TRAIN_FOLDER)
 elif FLAG == 2:
     # 5. load the just trained model and give it a path to a image and output the result
@@ -111,4 +119,6 @@ elif FLAG == 2:
     # new svm model
     # test_svm_model(MODEL_FILENAME, TEST_FOLDER)
     # test_svm_model_on_single_image(MODEL_FILENAME, IMAGE_PATH)
-    test_svm_model_on_unknowns(MODEL_FILENAME, UNKNOWN_FOLDERS)
+    # test_svm_model_on_folder(MODEL_FILENAME, TEST_FOLDER)
+    # test_model_on_folder_list_new(MODEL_FILENAME_RF, UNKNOWN_FOLDERS)
+    test_svm_model_on_folder_list(MODEL_FILENAME, UNKNOWN_FOLDERS)

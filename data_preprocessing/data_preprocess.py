@@ -15,7 +15,7 @@ def clear_directory(directory):
     os.makedirs(directory)
 
 def process_and_split_images(name):
-    input_dir = os.path.join(ROOT_DIR, 'datasets', 'raw', name)
+    input_dir = os.path.join(ROOT_DIR, 'datasets', 'old_raw2', name)
     temp_dir = os.path.join(ROOT_DIR, 'datasets', 'temp', name)
     output_dir = os.path.join(ROOT_DIR, 'datasets', 'processed')
     train_dir = os.path.join(output_dir, 'train', name)
@@ -56,12 +56,12 @@ def process_and_split_images(name):
                     img.save(img_path)
                     all_images.append(img_path)
 
-                    # Generate additional images via augmentation
-                    for j in range(5):  # Generate 5 augmented images per original
-                        augmented_image = transform(img)
-                        augmented_path = os.path.join(temp_dir, f'face_{i:04d}_{j}.png')
-                        transforms.ToPILImage()(augmented_image).save(augmented_path)
-                        all_images.append(augmented_path)
+                    # # Generate additional images via augmentation
+                    # for j in range(5):  # Generate 5 augmented images per original
+                    #     augmented_image = transform(img)
+                    #     augmented_path = os.path.join(temp_dir, f'face_{i:04d}_{j}.png')
+                    #     transforms.ToPILImage()(augmented_image).save(augmented_path)
+                    #     all_images.append(augmented_path)
 
         return all_images
 
@@ -69,8 +69,8 @@ def process_and_split_images(name):
         # Shuffle images
         np.random.shuffle(all_images)
 
-        train_size = int(0.7 * len(all_images))
-        val_size = int(0.15 * len(all_images))
+        train_size = int(1 * len(all_images))
+        val_size = int(0 * len(all_images))
 
         train_images = all_images[:train_size]
         val_images = all_images[train_size:train_size + val_size]
