@@ -12,7 +12,7 @@ from training.train_random_forest_model import *
 # Data-Processing: 0
 # Training: 1
 # Evaluation: 2
-FLAG = 2
+FLAG = 0
 
 # set this to the path of the video to decode
 PATH_TO_VIDEO = "datasets/videos/Joe 1080_1920 60fps BackCam.MOV"
@@ -87,7 +87,7 @@ if FLAG == 0:
     # (if doing the test according to note, comment this out)
     # TODO: Try Upperbody detection, YuNet and YOLO for face detection
     # extract(PATH_TO_VIDEO, 1, NAME)
-    # extract_faces_from_folders(ROOT_DIR, thread_num="1")
+    extract_faces_from_folder(os.path.join(ROOT_DIR, "datasets/new-test-data-xy"), thread_num="1")
 
     # 3. Apply transform. For every pic, generate 5 more pictures with transform.
     # Shuffle these pictures and split into dir/train/"name", dir/val/"name",

@@ -164,6 +164,57 @@ def extract_faces_from_folders(root_folder, thread_num=""):
 
     print(f"Total execution time: {time.time() - start} seconds")
 
+def extract_faces_from_folder(folder_path, thread_num=""):
+    # Extract the parent directory and folder name
+    parent_dir = os.path.dirname(folder_path)
+    folder_name = os.path.basename(folder_path)
 
+    # Create the target folder for extracted faces
+    extracted_dir = os.path.join(parent_dir, f"{folder_name}_extracted")
+    if os.path.exists(extracted_dir):
+        shutil.rmtree(extracted_dir)  # Clear existing directory
+    os.makedirs(extracted_dir)
+
+    start = time.time()
+    img_index = 1
+
+    # Iterate over all image files in the provided folder
+    for filename in os.listdir(folder_path):
+        if filename.endswith(('.jpg', '.jpeg', '.png', '.bmp', '.tiff')):  # Adjust file extensions as needed
+            file_path = os.path.join(folder_path, filename)
+            frame = cv2.imread(file_path)
+
+            if frame is None:
+                print(f"Error: Could not read image {file_path}")
+                continue
+
+            gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+
+            # Detect faces in the frame
+            faces = DeepFace.extract_faces(frame, detector_backend='yolov8', enforce_detection=False)
+
+            for face in faces:
+                face_rect = face["facial_area"]
+                x, y, w, h = face_rect["x"], face_rect["y"], face_rect["w"], face_rect["h"]
+                # Perform aspect ratio check (assuming face boxes are more square)
+                if not 0.75 < w/h < 1.33:
+                    continue
+
+                face_frame = frame[y:y+h, x:x+w]
+                # Resize the face frame to 224x224
+                if not face_frame.size:
+                    continue
+
+                resized_face_frame = cv2.resize(face_frame, (224, 224))
+
+                # Save the cropped and resized face to the extracted directory
+                extracted_path = os.path.join(extracted_dir, f'face_{thread_num}_{img_index}.jpg')
+                cv2.imwrite(extracted_path, resized_face_frame)
+                img_index += 1
+
+    print(f"Processed folder: {folder_name}, extracted {img_index - 1} images")
+    print(f"Total execution time: {time.time() - start} seconds")
+
+    
 if __name__ == "__main__":
     extract(name="joe")
