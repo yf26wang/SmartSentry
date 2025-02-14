@@ -9,13 +9,13 @@
 <ENTRY>
 {
  "type": "ET_CmdStep",
- "dateTimestamp": "07/22/24 00:47:40",
- "timestampMillis": "3636742382",
+ "dateTimestamp": "01/13/25 00:14:01",
+ "timestampMillis": "1736745241662",
  "buildStep": {
-  "cmdId": "c5b6926f-7d12-4a94-aa26-fc7ee5d7a6f5",
+  "cmdId": "44fb14a3-12b8-4178-8b89-2eb5fa26cec1",
   "name": "vitis-run",
   "logFile": "D:/design_project-code\\SmartSentry\\camera_fw\\vitis\\subtract_test\\xf_cv_subtract\\logs\\xf_cv_subtract.steps.log",
-  "commandLine": "D:/Xilinx/Vitis/2024.1/bin/unwrapped/win64.o/vitis-run.exe  --mode hls --csim --config D:\\design_project-code\\SmartSentry\\camera_fw\\vitis\\subtract_test\\hls_config.cfg --work_dir xf_cv_subtract ",
+  "commandLine": "D:/Xilinx/Vitis/2024.2/bin/unwrapped/win64.o/vitis-run.exe  --mode hls --csim --config D:\\design_project-code\\SmartSentry\\camera_fw\\vitis\\subtract_test\\hls_config.cfg --work_dir xf_cv_subtract ",
   "args": [
    "--mode",
    "hls",
@@ -33,10 +33,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "07/22/24 00:47:40",
- "timestampMillis": "3636742382",
+ "dateTimestamp": "01/13/25 00:14:01",
+ "timestampMillis": "1736745241662",
  "status": {
-  "cmdId": "c5b6926f-7d12-4a94-aa26-fc7ee5d7a6f5",
+  "cmdId": "44fb14a3-12b8-4178-8b89-2eb5fa26cec1",
   "state": "CS_RUNNING"
  }
 }
@@ -44,8 +44,8 @@
 <ENTRY>
 {
  "type": "ET_FlowMetaData",
- "dateTimestamp": "07/22/24 00:47:45",
- "timestampMillis": "3636747508",
+ "dateTimestamp": "01/13/25 00:14:06",
+ "timestampMillis": "1736745246965",
  "buildSummary": {
   "hardwarePlatform": "",
   "hardwareDsa": "",
@@ -75,20 +75,20 @@
     "freqUnits": ""
    }
   ],
-  "toolVersion": "2024.1"
+  "toolVersion": "2024.2"
  }
 }
 </ENTRY>
 <ENTRY>
 {
  "type": "ET_SubCmdStep",
- "dateTimestamp": "07/22/24 00:47:45",
- "timestampMillis": "3636747509",
+ "dateTimestamp": "01/13/25 00:14:06",
+ "timestampMillis": "1736745246966",
  "buildStep": {
-  "cmdId": "a0f08dea-907f-47b4-9104-188d7fa4accc",
-  "name": "csim_design",
+  "cmdId": "aa08dcb6-b0b8-4a1a-aef3-51db34b49590",
+  "name": "",
   "logFile": "D:/design_project-code\\SmartSentry\\camera_fw\\vitis\\subtract_test\\xf_cv_subtract\\hls\\hls.log",
-  "commandLine": "csim_design",
+  "commandLine": "",
   "args": [],
   "iniFiles": [],
   "cwd": "D:\\design_project-code\\SmartSentry\\camera_fw\\vitis\\subtract_test"
@@ -98,10 +98,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "07/22/24 00:47:45",
- "timestampMillis": "3636747509",
+ "dateTimestamp": "01/13/25 00:14:06",
+ "timestampMillis": "1736745246967",
  "status": {
-  "cmdId": "a0f08dea-907f-47b4-9104-188d7fa4accc",
+  "cmdId": "aa08dcb6-b0b8-4a1a-aef3-51db34b49590",
   "state": "CS_RUNNING"
  }
 }
@@ -109,10 +109,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "07/22/24 00:49:09",
- "timestampMillis": "3636831221",
+ "dateTimestamp": "01/13/25 00:14:26",
+ "timestampMillis": "1736745266585",
  "status": {
-  "cmdId": "a0f08dea-907f-47b4-9104-188d7fa4accc",
+  "cmdId": "aa08dcb6-b0b8-4a1a-aef3-51db34b49590",
   "state": "CS_PASSED"
  }
 }
@@ -120,10 +120,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "07/22/24 00:49:09",
- "timestampMillis": "3636831323",
+ "dateTimestamp": "01/13/25 00:14:26",
+ "timestampMillis": "1736745266752",
  "status": {
-  "cmdId": "c5b6926f-7d12-4a94-aa26-fc7ee5d7a6f5",
+  "cmdId": "44fb14a3-12b8-4178-8b89-2eb5fa26cec1",
   "state": "CS_PASSED"
  }
 }
@@ -131,8 +131,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "07/22/24 00:49:09",
- "timestampMillis": "3636831323",
+ "dateTimestamp": "01/13/25 00:14:26",
+ "timestampMillis": "1736745266752",
  "report": {
   "path": "",
   "name": "",
@@ -145,8 +145,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "07/22/24 00:49:09",
- "timestampMillis": "3636831324",
+ "dateTimestamp": "01/13/25 00:14:26",
+ "timestampMillis": "1736745266753",
  "report": {
   "path": "",
   "name": "",

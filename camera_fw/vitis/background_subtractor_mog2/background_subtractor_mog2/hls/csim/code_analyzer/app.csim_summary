@@ -9,8 +9,8 @@
 <ENTRY>
 {
  "type": "ET_FlowMetaData",
- "dateTimestamp": "Sun Jul 21 21:46:34 2024",
- "timestampMillis": "1721612794701",
+ "dateTimestamp": "Sat Oct  5 16:00:25 2024",
+ "timestampMillis": "1728158425121",
  "buildSummary": {
   "hardwarePlatform": "",
   "hardwareDsa": "",
@@ -27,10 +27,10 @@
 <ENTRY>
 {
  "type": "ET_CmdStep",
- "dateTimestamp": "Sun Jul 21 21:46:34 2024",
- "timestampMillis": "1721612794701",
+ "dateTimestamp": "Sat Oct  5 16:00:25 2024",
+ "timestampMillis": "1728158425122",
  "buildStep": {
-  "cmdId": "3a31bd0a-47cc-11ef-9642-207bd2d2ea0c",
+  "cmdId": "75f46a41-8354-11ef-b281-f47b09a10fd5",
   "name": "vitis_c++",
   "logFile": "",
   "commandLine": "vitis_c++ code_analyzer",
@@ -45,10 +45,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Sun Jul 21 21:46:34 2024",
- "timestampMillis": "1721612794701",
+ "dateTimestamp": "Sat Oct  5 16:00:25 2024",
+ "timestampMillis": "1728158425132",
  "status": {
-  "cmdId": "3a31bd0a-47cc-11ef-9642-207bd2d2ea0c",
+  "cmdId": "75f46a41-8354-11ef-b281-f47b09a10fd5",
   "state": "CS_RUNNING"
  }
 }
@@ -56,25 +56,11 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Sun Jul 21 21:47:39 2024",
- "timestampMillis": "1721612859616",
+ "dateTimestamp": "Sat Oct  5 16:00:26 2024",
+ "timestampMillis": "1728158426628",
  "status": {
-  "cmdId": "3a31bd0a-47cc-11ef-9642-207bd2d2ea0c",
-  "state": "CS_PASSED"
- }
-}
-</ENTRY>
-<ENTRY>
-{
- "type": "ET_Report",
- "dateTimestamp": "Sun Jul 21 21:47:39 2024",
- "timestampMillis": "1721612859616",
- "report": {
-  "path": "D:\\design_project-code\\SmartSentry\\camera_fw\\vitis\\background_subtractor_mog2",
-  "name": "",
-  "fileType": "DIR",
-  "reportType": "VCXX_CODE_ANALYZER",
-  "cmdId": "3a31bd0a-47cc-11ef-9642-207bd2d2ea0c"
+  "cmdId": "75f46a41-8354-11ef-b281-f47b09a10fd5",
+  "state": "CS_FAILED"
  }
 }
 </ENTRY>

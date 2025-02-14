@@ -1,1 +1,1 @@
-    D:/Xilinx/Vitis_HLS/2024.1/bin/vitis_hls run_sim.tcl
+    D:/Xilinx/Vitis/2024.2/bin/vitis-run --mode hls --tcl run_sim.tcl

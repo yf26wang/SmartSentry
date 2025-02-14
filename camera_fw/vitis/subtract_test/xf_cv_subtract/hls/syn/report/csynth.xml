@@ -3258,7 +3258,7 @@
         </FIFOInst>
     </FIFOInformation>
     <UserConfigCommands>
-        <config_csim clean="1" code_analyzer="1"/>
+        <config_csim clean="1"/>
         <config_sim ldflags="-L D:/OpenCV/install/x64/mingw/lib -lopencv_imgcodecs440 -lopencv_imgproc440 -lopencv_calib3d440 -lopencv_core440 -lopencv_highgui440 -lopencv_flann440 -lopencv_features2d440"/>
     </UserConfigCommands>
     <Args>

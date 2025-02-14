@@ -1,7 +1,7 @@
 {
   "0": {
     "basicblocks": 1,
-    "calls": "12 10 5 1",
+    "calls": "4 6 9 8",
     "file": "xf_cv_subtract.cpp",
     "fileloc": 21,
     "instructions": 30,
@@ -10,48 +10,51 @@
   },
   "1": {
     "basicblocks": 1,
-    "calls": "4",
-    "file": "xf_utility.hpp",
-    "fileloc": 824,
-    "instructions": 2,
-    "name": "xfMat2Array<32, 16, 1920, 1080, 1, 2, 1>",
-    "total_instructions": 86
+    "calls": "",
+    "file": "xf_structs.hpp",
+    "fileloc": 942,
+    "instructions": 4,
+    "name": "addrbound",
+    "total_instructions": 4
   },
   "10": {
     "basicblocks": 1,
-    "calls": "11",
-    "file": "xf_utility.hpp",
-    "fileloc": 834,
+    "calls": "5",
+    "file": "xf_structs.hpp",
+    "fileloc": 1345,
     "instructions": 2,
-    "name": "Array2xfMat<32, 16, 1920, 1080, 1, 2>",
-    "total_instructions": 73
+    "name": "Mat2AxiStream",
+    "total_instructions": 48
   },
   "11": {
     "basicblocks": 1,
-    "calls": "7 6",
+    "calls": "7",
     "file": "xf_structs.hpp",
-    "fileloc": 1135,
-    "instructions": 6,
-    "name": "Axi2Mat",
-    "total_instructions": 71
+    "fileloc": 1107,
+    "instructions": 2,
+    "name": "AxiStream2Mat",
+    "total_instructions": 50
   },
   "12": {
     "basicblocks": 1,
-    "calls": "11",
-    "file": "xf_utility.hpp",
-    "fileloc": 834,
-    "instructions": 2,
-    "name": "Array2xfMat<32, 16, 1920, 1080, 1, 2>",
-    "total_instructions": 73
+    "calls": "1 10 2",
+    "file": "xf_structs.hpp",
+    "fileloc": 1405,
+    "instructions": 15,
+    "name": "Mat2Axi",
+    "stores": {
+      "L": 1
+    },
+    "total_instructions": 84
   },
   "13": {
-    "basicblocks": 12,
+    "basicblocks": 3,
     "calls": "",
     "file": "xf_structs.hpp",
-    "fileloc": 1031,
-    "instructions": 48,
-    "name": "AxiStream2MatStream<2>",
-    "total_instructions": 48
+    "fileloc": 1006,
+    "instructions": 15,
+    "name": "Axi2AxiStream",
+    "total_instructions": 15
   },
   "2": {
     "basicblocks": 5,
@@ -67,62 +70,23 @@
   },
   "3": {
     "basicblocks": 1,
-    "calls": "9",
+    "calls": "13 11",
     "file": "xf_structs.hpp",
-    "fileloc": 1345,
-    "instructions": 2,
-    "name": "Mat2AxiStream",
-    "total_instructions": 48
+    "fileloc": 1135,
+    "instructions": 6,
+    "name": "Axi2Mat",
+    "total_instructions": 71
   },
   "4": {
     "basicblocks": 1,
-    "calls": "8 3 2",
-    "file": "xf_structs.hpp",
-    "fileloc": 1405,
-    "instructions": 15,
-    "name": "Mat2Axi",
-    "stores": {
-      "L": 1
-    },
-    "total_instructions": 84
+    "calls": "3",
+    "file": "xf_utility.hpp",
+    "fileloc": 834,
+    "instructions": 2,
+    "name": "Array2xfMat<32, 16, 1920, 1080, 1, 2>",
+    "total_instructions": 73
   },
   "5": {
-    "basicblocks": 5,
-    "calls": "",
-    "file": "xf_arithm.hpp",
-    "fileloc": 998,
-    "instructions": 54,
-    "name": "subtract<0, 16, 1920, 1080, 1, 2, 2, 2>",
-    "total_instructions": 54
-  },
-  "6": {
-    "basicblocks": 1,
-    "calls": "13",
-    "file": "xf_structs.hpp",
-    "fileloc": 1107,
-    "instructions": 2,
-    "name": "AxiStream2Mat",
-    "total_instructions": 50
-  },
-  "7": {
-    "basicblocks": 3,
-    "calls": "",
-    "file": "xf_structs.hpp",
-    "fileloc": 1006,
-    "instructions": 15,
-    "name": "Axi2AxiStream",
-    "total_instructions": 15
-  },
-  "8": {
-    "basicblocks": 1,
-    "calls": "",
-    "file": "xf_structs.hpp",
-    "fileloc": 942,
-    "instructions": 4,
-    "name": "addrbound",
-    "total_instructions": 4
-  },
-  "9": {
     "basicblocks": 10,
     "calls": "",
     "file": "xf_structs.hpp",
@@ -130,5 +94,41 @@
     "instructions": 46,
     "name": "MatStream2AxiStream<2>",
     "total_instructions": 46
+  },
+  "6": {
+    "basicblocks": 1,
+    "calls": "3",
+    "file": "xf_utility.hpp",
+    "fileloc": 834,
+    "instructions": 2,
+    "name": "Array2xfMat<32, 16, 1920, 1080, 1, 2>",
+    "total_instructions": 73
+  },
+  "7": {
+    "basicblocks": 12,
+    "calls": "",
+    "file": "xf_structs.hpp",
+    "fileloc": 1031,
+    "instructions": 48,
+    "name": "AxiStream2MatStream<2>",
+    "total_instructions": 48
+  },
+  "8": {
+    "basicblocks": 1,
+    "calls": "12",
+    "file": "xf_utility.hpp",
+    "fileloc": 824,
+    "instructions": 2,
+    "name": "xfMat2Array<32, 16, 1920, 1080, 1, 2, 1>",
+    "total_instructions": 86
+  },
+  "9": {
+    "basicblocks": 5,
+    "calls": "",
+    "file": "xf_arithm.hpp",
+    "fileloc": 998,
+    "instructions": 54,
+    "name": "subtract<0, 16, 1920, 1080, 1, 2, 2, 2>",
+    "total_instructions": 54
   }
 }

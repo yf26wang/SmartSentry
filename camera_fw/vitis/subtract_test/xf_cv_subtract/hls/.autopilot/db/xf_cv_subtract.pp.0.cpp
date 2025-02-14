@@ -19373,7 +19373,7 @@ void axiStrm2xfMat(hls::stream<ap_axiu<PTR_WIDTH, 0, 0, 0> >& srcPtr,
 # 16 "xf_cv_subtract.cpp" 2
 
 # 1 "D:/design_project-code/SmartSentry/camera_fw/vitis/subtract_test/xf_cv_subtract.hpp" 1
-# 12 "D:/design_project-code/SmartSentry/camera_fw/vitis/subtract_test/xf_cv_subtract.hpp"
+# 19 "D:/design_project-code/SmartSentry/camera_fw/vitis/subtract_test/xf_cv_subtract.hpp"
 static constexpr int __XF_DEPTH = (1920 * 1080 * (DataType<XF_8UC3, XF_NPPC1>::pixelwidth) / 8) / (32 / 8);
 
 

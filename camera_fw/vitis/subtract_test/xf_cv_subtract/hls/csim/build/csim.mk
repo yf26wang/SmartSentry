@@ -1,6 +1,6 @@
 # ==============================================================
-# Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2024.1 (64-bit)
-# Tool Version Limit: 2024.05
+# Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2024.2 (64-bit)
+# Tool Version Limit: 2024.11
 # Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 # Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 # 
@@ -27,14 +27,14 @@ HLS_SOURCES = ../../../../main.cpp ../../../../xf_cv_subtract.cpp
 
 override TARGET := csim.exe
 
-AUTOPILOT_ROOT := D:/Xilinx/Vitis_HLS/2024.1
+AUTOPILOT_ROOT := D:/Xilinx/Vitis/2024.2
 AUTOPILOT_MACH := win64
 ifdef AP_GCC_M32
   AUTOPILOT_MACH := Linux_x86
   IFLAG += -m32
 endif
 ifndef AP_GCC_PATH
-  AP_GCC_PATH := D:/Xilinx/Vitis_HLS/2024.1/tps/win64/msys64/mingw64/bin
+  AP_GCC_PATH := D:/Xilinx/Vitis/2024.2/tps/win64/msys64/mingw64/bin
 endif
 AUTOPILOT_TOOL := ${AUTOPILOT_ROOT}/${AUTOPILOT_MACH}/tools
 AP_CLANG_PATH := ${XILINX_VCXX}/libexec
@@ -71,11 +71,11 @@ DFLAG += -D__xilinx_ip_top= -DAESL_TB
 CCFLAG += -Werror=return-type
 CCFLAG += -Wno-abi
 CCFLAG += -fdebug-default-version=4
-CCFLAG += --sysroot=D:/Xilinx/Vitis_HLS/2024.1/tps/mingw/10.0.0/win64.o/nt
+CCFLAG += --sysroot=D:/Xilinx/Vitis/2024.2/tps/mingw/10.0.0/win64.o/nt
 CCFLAG += -Werror=uninitialized
 CCFLAG += -Wno-c++11-narrowing
 CCFLAG += -Wno-error=sometimes-uninitialized
-LFLAG += --sysroot=D:/Xilinx/Vitis_HLS/2024.1/tps/mingw/10.0.0/win64.o/nt
+LFLAG += --sysroot=D:/Xilinx/Vitis/2024.2/tps/mingw/10.0.0/win64.o/nt
 
 
 
@@ -85,13 +85,13 @@ all: $(TARGET)
 
 
 
-$(ObjDir)/main.o: ../../../../main.cpp $(ObjDir)/.dir
+$(ObjDir)/main.o: ../../../../main.cpp $(ObjDir)/.dir csim.mk
 	$(Echo) "   Compiling ../../../../main.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
 	$(Verb)  $(CXX) -std=gnu++14 ${CCFLAG} -c -MMD -ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -ID:/OpenCV/install/include -ID:/design_project-code/SmartSentry/camera_fw/vitis/subtract_test -D__SDSVHLS__ -std=c++14 -Wno-unknown-pragmas -Wno-unknown-pragmas  $(IFLAG) $(DFLAG) $< -o $@ ; \
 
 -include $(ObjDir)/main.d
 
-$(ObjDir)/xf_cv_subtract.o: ../../../../xf_cv_subtract.cpp $(ObjDir)/.dir
+$(ObjDir)/xf_cv_subtract.o: ../../../../xf_cv_subtract.cpp $(ObjDir)/.dir csim.mk
 	$(Echo) "   Compiling ../../../../xf_cv_subtract.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
 	$(Verb)  $(CXX) -std=gnu++14 ${CCFLAG} -c -MMD -ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -ID:/OpenCV/install/include -ID:/design_project-code/SmartSentry/camera_fw/vitis/subtract_test -ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -ID:/OpenCV/install/include -ID:/design_project-code/SmartSentry/camera_fw/vitis/subtract_test -D__SDSVHLS__ -std=c++14 -D__SDSVHLS__ -std=c++14  $(IFLAG) $(DFLAG) $< -o $@ ; \
 

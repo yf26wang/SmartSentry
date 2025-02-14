@@ -52,18 +52,206 @@ void bg_sub(ap_uint<INPUT_PTR_WIDTH>* src,
     #pragma HLS INTERFACE s_axilite  port=return
     // clang-format on
 
-    xf::cv::Mat< IN_TYPE, HEIGHT, WIDTH, NPPCX, XF_CV_DEPTH_IN> imgInput1(HEIGHT, WIDTH);
-    xf::cv::Mat< IN_TYPE, HEIGHT, WIDTH, NPPCX, XF_CV_DEPTH_IN> imgInput2(HEIGHT, WIDTH);
+    xf::cv::Mat< IN_TYPE, HEIGHT, WIDTH, NPPCX, XF_CV_DEPTH_IN> imgInput(HEIGHT, WIDTH);
     xf::cv::Mat< IN_TYPE, HEIGHT, WIDTH, NPPCX, XF_CV_DEPTH_IN> imgOutput(HEIGHT, WIDTH);
 
     // clang-format off
     #pragma HLS DATAFLOW
     // clang-format on
-    xf::cv::Array2xfMat<INPUT_PTR_WIDTH, IN_TYPE, HEIGHT, WIDTH, NPPCX, XF_CV_DEPTH_IN>(img_in1, imgInput1);
-    xf::cv::Array2xfMat<INPUT_PTR_WIDTH, IN_TYPE, HEIGHT, WIDTH, NPPCX, XF_CV_DEPTH_IN>(img_in2, imgInput2);
+    xf::cv::Array2xfMat<INPUT_PTR_WIDTH, IN_TYPE, HEIGHT, WIDTH, NPPCX, XF_CV_DEPTH_IN>(src, imgInput);
     
     xf::cv::subtract<XF_CONVERT_POLICY_SATURATE, IN_TYPE, HEIGHT, WIDTH, XF_NPPC1, XF_CV_DEPTH_IN, XF_CV_DEPTH_IN, XF_CV_DEPTH_OUT>(imgInput1, imgInput2, imgOutput);
 
-    xf::cv::xfMat2Array<OUTPUT_PTR_WIDTH, OUT_TYPE, HEIGHT, WIDTH, NPPCX, XF_CV_DEPTH_OUT>(imgOutput, img_out);
+    int y0 = 0, y1 = imgInput.rows; //rows
+    int ncols = imgInput.cols, nchannels = imgInput.channels(); //cols, channels    
+    xf::cv::xfMat2Array<OUTPUT_PTR_WIDTH, OUT_TYPE, HEIGHT, WIDTH, NPPCX, XF_CV_DEPTH_OUT>(imgOutput, dst);
     return;
+
 }
+
+// from opencv source code
+void operator()(const Range& range)
+    {
+        int y0 = range.start, y1 = range.end; //rows
+        int ncols = src->cols, nchannels = src->channels(); //cols, channels
+        AutoBuffer<float> buf(src->cols*nchannels);
+        float alpha1 = 1.f - alphaT;
+        float dData[CV_CN_MAX];
+
+        for( int y = y0; y < y1; y++ )
+        {
+            const float* data = buf.data();
+            if( src->depth() != CV_32F )
+                src->row(y).convertTo(Mat(1, ncols, CV_32FC(nchannels), (void*)data), CV_32F);
+            else
+                data = src->ptr<float>(y);
+
+            float* mean = mean0 + ncols*nmixtures*nchannels*y;
+            GMM* gmm = gmm0 + ncols*nmixtures*y;
+            uchar* modesUsed = modesUsed0 + ncols*y;
+            uchar* mask = dst->ptr(y);
+
+            for( int x = 0; x < ncols; x++, data += nchannels, gmm += nmixtures, mean += nmixtures*nchannels )
+            {
+                //calculate distances to the modes (+ sort)
+                //here we need to go in descending order!!!
+                bool background = false;//return value -> true - the pixel classified as background
+
+                //internal:
+                bool fitsPDF = false;//if it remains zero a new GMM mode will be added
+                int nmodes = modesUsed[x];//current number of modes in GMM
+                float totalWeight = 0.f;
+
+                float* mean_m = mean;
+
+                //////
+                //go through all modes
+                for( int mode = 0; mode < nmodes; mode++, mean_m += nchannels )
+                {
+                    float weight = alpha1*gmm[mode].weight + prune;//need only weight if fit is found
+                    int swap_count = 0;
+                    ////
+                    //fit not found yet
+                    if( !fitsPDF )
+                    {
+                        //check if it belongs to some of the remaining modes
+                        float var = gmm[mode].variance;
+
+                        //calculate difference and distance
+                        float dist2;
+
+                        if( nchannels == 3 )
+                        {
+                            dData[0] = mean_m[0] - data[0];
+                            dData[1] = mean_m[1] - data[1];
+                            dData[2] = mean_m[2] - data[2];
+                            dist2 = dData[0]*dData[0] + dData[1]*dData[1] + dData[2]*dData[2];
+                        }
+                        else
+                        {
+                            dist2 = 0.f;
+                            for( int c = 0; c < nchannels; c++ )
+                            {
+                                dData[c] = mean_m[c] - data[c];
+                                dist2 += dData[c]*dData[c];
+                            }
+                        }
+
+                        //background? - Tb - usually larger than Tg
+                        if( totalWeight < TB && dist2 < Tb*var )
+                            background = true;
+
+                        //check fit
+                        if( dist2 < Tg*var )
+                        {
+                            /////
+                            //belongs to the mode
+                            fitsPDF = true;
+
+                            //update distribution
+
+                            //update weight
+                            weight += alphaT;
+                            float k = alphaT/weight;
+
+                            //update mean
+                            for( int c = 0; c < nchannels; c++ )
+                                mean_m[c] -= k*dData[c];
+
+                            //update variance
+                            float varnew = var + k*(dist2-var);
+                            //limit the variance
+                            varnew = MAX(varnew, varMin);
+                            varnew = MIN(varnew, varMax);
+                            gmm[mode].variance = varnew;
+
+                            //sort
+                            //all other weights are at the same place and
+                            //only the matched (iModes) is higher -> just find the new place for it
+                            for( int i = mode; i > 0; i-- )
+                            {
+                                //check one up
+                                if( weight < gmm[i-1].weight )
+                                    break;
+
+                                swap_count++;
+                                //swap one up
+                                std::swap(gmm[i], gmm[i-1]);
+                                for( int c = 0; c < nchannels; c++ )
+                                    std::swap(mean[i*nchannels + c], mean[(i-1)*nchannels + c]);
+                            }
+                            //belongs to the mode - bFitsPDF becomes 1
+                            /////
+                        }
+                    }//!bFitsPDF)
+
+                    //check prune
+                    if( weight < -prune )
+                    {
+                        weight = 0.0;
+                        nmodes--;
+                    }
+
+                    gmm[mode-swap_count].weight = weight;//update weight by the calculated value
+                    totalWeight += weight;
+                }
+                //go through all modes
+                //////
+
+                // Renormalize weights. In the special case that the pixel does
+                // not agree with any modes, set weights to zero (a new mode will be added below).
+                float invWeight = 0.f;
+                if (std::abs(totalWeight) > FLT_EPSILON) {
+                    invWeight = 1.f/totalWeight;
+                }
+
+                for( int mode = 0; mode < nmodes; mode++ )
+                {
+                    gmm[mode].weight *= invWeight;
+                }
+
+                //make new mode if needed and exit
+                if( !fitsPDF && alphaT > 0.f )
+                {
+                    // replace the weakest or add a new one
+                    int mode = nmodes == nmixtures ? nmixtures-1 : nmodes++;
+
+                    if (nmodes==1)
+                        gmm[mode].weight = 1.f;
+                    else
+                    {
+                        gmm[mode].weight = alphaT;
+
+                        // renormalize all other weights
+                        for( int i = 0; i < nmodes-1; i++ )
+                            gmm[i].weight *= alpha1;
+                    }
+
+                    // init
+                    for( int c = 0; c < nchannels; c++ )
+                        mean[mode*nchannels + c] = data[c];
+
+                    gmm[mode].variance = varInit;
+
+                    //sort
+                    //find the new place for it
+                    for( int i = nmodes - 1; i > 0; i-- )
+                    {
+                        // check one up
+                        if( alphaT < gmm[i-1].weight )
+                            break;
+
+                        // swap one up
+                        std::swap(gmm[i], gmm[i-1]);
+                        for( int c = 0; c < nchannels; c++ )
+                            std::swap(mean[i*nchannels + c], mean[(i-1)*nchannels + c]);
+                    }
+                }
+
+                //set the number of modes
+                modesUsed[x] = uchar(nmodes);
+                mask[x] = background ? 0 :
+                    detectShadows && detectShadowGMM(data, nchannels, nmodes, gmm, mean, Tb, TB, tau) ?
+                    shadowVal : 255;
+            }
+        }

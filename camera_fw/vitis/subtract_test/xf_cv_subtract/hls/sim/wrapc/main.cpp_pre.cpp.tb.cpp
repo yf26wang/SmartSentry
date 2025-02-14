@@ -134375,7 +134375,7 @@ static void analyzeTransformation_matrix(
 # 5 "D:/design_project-code/SmartSentry/camera_fw/vitis/subtract_test/main.cpp" 2
 
 # 1 "D:/design_project-code/SmartSentry/camera_fw/vitis/subtract_test/xf_cv_subtract.hpp" 1
-# 12 "D:/design_project-code/SmartSentry/camera_fw/vitis/subtract_test/xf_cv_subtract.hpp"
+# 19 "D:/design_project-code/SmartSentry/camera_fw/vitis/subtract_test/xf_cv_subtract.hpp"
 static constexpr int __XF_DEPTH = (1920 * 1080 * (DataType<XF_8UC3, XF_NPPC1>::pixelwidth) / 8) / (32 / 8);
 
 
@@ -134386,7 +134386,7 @@ extern "C"
 #endif
 void apatb_xf_cv_subtract_sw(ap_uint<32> *, ap_uint<32> *, ap_uint<32> *);
 #endif
-# 15 "D:/design_project-code/SmartSentry/camera_fw/vitis/subtract_test/xf_cv_subtract.hpp"
+# 22 "D:/design_project-code/SmartSentry/camera_fw/vitis/subtract_test/xf_cv_subtract.hpp"
 void xf_cv_subtract(ap_uint<32>* img_in1,
          ap_uint<32>* img_in2,
          ap_uint<32>* img_out);
@@ -134404,6 +134404,7 @@ void xf_cv_subtract(ap_uint<32>* img_in1,
 int main () {
 
     int ret=0;
+    std::cout << "values read 1" << std::endl;
 
     std::string img1_n = "./captured_frames/frame_6000.jpg";
     std::string img2_n = "./captured_frames/frame_12000.jpg";
@@ -134433,16 +134434,16 @@ int main () {
     std::cout << "Size of hls_res data buffer: " << hls_res.total() * hls_res.elemSize() << std::endl;
     std::cout << "Size of xf_cv_subtract port: " << __XF_DEPTH << std::endl;
     std::cout << "Bit depth of xf_cv_subtract: " << 2 << std::endl;
-# 57 "D:/design_project-code/SmartSentry/camera_fw/vitis/subtract_test/main.cpp"
+# 58 "D:/design_project-code/SmartSentry/camera_fw/vitis/subtract_test/main.cpp"
     std::cout << "caling xf_cv_subtract" << std::endl;
     
 #ifndef HLS_FASTSIM
 #define xf_cv_subtract apatb_xf_cv_subtract_sw
 #endif
-# 58 "D:/design_project-code/SmartSentry/camera_fw/vitis/subtract_test/main.cpp"
+# 59 "D:/design_project-code/SmartSentry/camera_fw/vitis/subtract_test/main.cpp"
 xf_cv_subtract((ap_uint<32>*)img1.data,(ap_uint<32>*)img2.data, (ap_uint<32>*)hls_res.data);
 #undef xf_cv_subtract
-# 58 "D:/design_project-code/SmartSentry/camera_fw/vitis/subtract_test/main.cpp"
+# 59 "D:/design_project-code/SmartSentry/camera_fw/vitis/subtract_test/main.cpp"
 
     std::cout << "xf_cv_subtract done" << std::endl;
 
@@ -134470,5 +134471,5 @@ xf_cv_subtract((ap_uint<32>*)img1.data,(ap_uint<32>*)img2.data, (ap_uint<32>*)hl
     return ret;
 }
 #endif
-# 83 "D:/design_project-code/SmartSentry/camera_fw/vitis/subtract_test/main.cpp"
+# 84 "D:/design_project-code/SmartSentry/camera_fw/vitis/subtract_test/main.cpp"
 

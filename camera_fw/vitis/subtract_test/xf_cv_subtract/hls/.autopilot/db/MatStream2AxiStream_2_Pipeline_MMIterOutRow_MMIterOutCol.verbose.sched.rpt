@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'MatStream2AxiStream_2_Pipeline_MMIterOutRow_MMIterOutCol'
 ================================================================
-* Date:           Sun Jul 21 20:36:43 2024
+* Date:           Sat Oct  5 19:03:34 2024
 
 * Version:        2024.1 (Build 5069499 on May 21 2024)
 * Project:        xf_cv_subtract
@@ -153,7 +153,7 @@ Target clock period: 10.000ns, clock uncertainty: 2.700ns.
 The critical path consists of the following:
 	'store' operation 0 bit ('store_ln0') of constant 0 on local variable 'indvar_flatten' [10]  (1.588 ns)
 	'load' operation 21 bit ('indvar_flatten_load', D:/Xilinx/Vitis_Libraries/vision/L1/include\common/xf_structs.hpp:1301) on local variable 'indvar_flatten' [16]  (0.000 ns)
-	'icmp' operation 1 bit ('icmp_ln1301', D:/Xilinx/Vitis_Libraries/vision/L1/include\common/xf_structs.hpp:1301) [17]  (2.225 ns)
+	'add' operation 21 bit ('add_ln1301', D:/Xilinx/Vitis_Libraries/vision/L1/include\common/xf_structs.hpp:1301) [18]  (2.225 ns)
 	'store' operation 0 bit ('store_ln1301', D:/Xilinx/Vitis_Libraries/vision/L1/include\common/xf_structs.hpp:1301) of variable 'add_ln1301', D:/Xilinx/Vitis_Libraries/vision/L1/include\common/xf_structs.hpp:1301 on local variable 'indvar_flatten' [53]  (1.588 ns)
 
  <State 2>: 3.634ns

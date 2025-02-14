@@ -1,0 +1,35 @@
+In file included from bg_sub.cpp:15:
+In file included from D:/Xilinx/Vitis_Libraries/vision/L1/include\common/xf_utility.hpp:23:
+D:/Xilinx/Vitis_Libraries/vision/L1/include\common/xf_video_mem.hpp:759:47: warning: 'factor' in '#pragma HLS array_reshape' is ignored [-Wextra-tokens]
+#pragma HLS ARRAY_RESHAPE variable=val factor=RESHAPE_FACTOR dim=1
+                                              ^
+bg_sub.cpp:21:11: error: use of class template 'Mat' requires template arguments
+    const Mat* src;
+          ^
+D:/Xilinx/Vitis_Libraries/vision/L1/include\common/xf_structs.hpp:446:7: note: template is declared here
+class Mat {
+      ^
+bg_sub.cpp:22:5: error: use of class template 'Mat' requires template arguments
+    Mat* dst;
+    ^
+D:/Xilinx/Vitis_Libraries/vision/L1/include\common/xf_structs.hpp:446:7: note: template is declared here
+class Mat {
+      ^
+bg_sub.cpp:26:5: error: unknown type name 'uchar'; did you mean 'char'?
+    uchar* modesUsed0;
+    ^~~~~
+    char
+bg_sub.cpp:33:5: error: unknown type name 'uchar'; did you mean 'char'?
+    uchar shadowVal;
+    ^~~~~
+    char
+bg_sub.cpp:62:60: error: use of undeclared identifier 'img_in1'
+ xf::cv::Array2xfMat<32, XF_8UC3, 1920, 1080, XF_NPPC1, 2>(img_in1, imgInput1);
+                                                           ^
+bg_sub.cpp:63:63: error: use of undeclared identifier 'img_in2'
+    xf::cv::Array2xfMat<32, XF_8UC3, 1920, 1080, XF_NPPC1, 2>(img_in2, imgInput2);
+                                                              ^
+bg_sub.cpp:67:74: error: use of undeclared identifier 'img_out'
+    xf::cv::xfMat2Array<32, XF_8UC3, 1920, 1080, XF_NPPC1, 2>(imgOutput, img_out);
+                                                                         ^
+1 warning and 7 errors generated.

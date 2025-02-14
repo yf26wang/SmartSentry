@@ -1,0 +1,48 @@
+<ENTRY>
+{
+ "thisFile": "D:/design_project-code\\SmartSentry\\camera_fw\\vitis\\background_subtractor_mog2\\background_subtractor_mog2\\background_subtractor_mog2.hlscompile_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "10/05/24 16:00:07",
+ "timestampMillis": "1581554402",
+ "buildStep": {
+  "cmdId": "da375d3a-2a2f-456e-8aa4-6d44cc98523c",
+  "name": "v++",
+  "logFile": "D:/design_project-code\\SmartSentry\\camera_fw\\vitis\\background_subtractor_mog2\\background_subtractor_mog2\\logs\\background_subtractor_mog2.steps.log",
+  "commandLine": "D:/Xilinx/Vitis/2024.1/bin/unwrapped/win64.o/v++.exe  -c --mode hls --config D:\\design_project-code\\SmartSentry\\camera_fw\\vitis\\background_subtractor_mog2\\hls_config.cfg --work_dir background_subtractor_mog2 ",
+  "args": [
+   "-c",
+   "--mode",
+   "hls",
+   "--config",
+   "D:\\design_project-code\\SmartSentry\\camera_fw\\vitis\\background_subtractor_mog2\\hls_config.cfg",
+   "--work_dir",
+   "background_subtractor_mog2"
+  ],
+  "iniFiles": [
+   {
+    "path": "D:/design_project-code\\SmartSentry\\camera_fw\\vitis\\background_subtractor_mog2\\hls_config.cfg",
+    "content": "part=xc7z020clg400-1\n\n[hls]\nflow_target=vivado\npackage.output.format=ip_catalog\npackage.output.syn=false\nsyn.top=bg_sub\ncsim.code_analyzer=1\nsyn.cflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14\nsyn.csimflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14\nsim.ldflags=-L D:/OpenCV/install/x64/mingw/lib -lopencv_imgcodecs440 -lopencv_imgproc440 -lopencv_calib3d440 -lopencv_core440 -lopencv_highgui440 -lopencv_flann440 -lopencv_features2d440\ntb.cflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14\ncsim.clean=0\nsyn.file=bg_sub.hpp\nsyn.file=D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.cpp\ntb.file=D:\\design_project-code\\SmartSentry\\camera_fw\\vitis\\subtract_test\\captured_frames\ntb.file=bg_sub_tb.cpp"
+   }
+  ],
+  "cwd": "D:\\design_project-code\\SmartSentry\\camera_fw\\vitis\\background_subtractor_mog2"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "10/05/24 16:00:07",
+ "timestampMillis": "1581554402",
+ "status": {
+  "cmdId": "da375d3a-2a2f-456e-8aa4-6d44cc98523c",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>

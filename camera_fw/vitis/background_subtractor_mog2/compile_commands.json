@@ -1,26 +1,43 @@
 [
   {
-    "directory": "C:\\Users\\georg\\vitis\\SmartSentry\\camera_fw\\vitis\\background_subtractor_mog2",
+    "directory": "D:\\design_project-code\\SmartSentry\\camera_fw\\vitis\\background_subtractor_mog2",
     "arguments": [
-      "C:\\Xilinx\\Vitis_HLS\\2024.1\\vcxx\\libexec\\clang++.exe",
+      "D:\\Xilinx\\Vitis\\2024.2\\vcxx\\libexec\\clang++.exe",
+      "--sysroot=D:\\Xilinx\\Vitis\\2024.2\\tps\\mingw\\10.0.0\\win64.o\\nt",
       "-fhls",
-      "-hls-syn-headers-dir=C:\\Xilinx\\Vitis_HLS\\2024.1\\common\\technology\\autopilot",
-      "-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14",
+      "-hls-syn-headers-dir=D:\\Xilinx\\Vitis\\2024.2\\common\\technology\\autopilot",
+      "-fhlstoplevel=bg_sub",
+      "-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config",
+      "-ID:/Xilinx/Vitis_Libraries/vision/L1/include",
+      "-I",
+      "D:/OpenCV/install/include",
+      "-I",
+      "./",
+      "-D__SDSVHLS__",
+      "-std=c++14",
       "-c",
       "D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.cpp"
     ],
     "file": "D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.cpp"
   },
   {
-    "directory": "C:\\Users\\georg\\vitis\\SmartSentry\\camera_fw\\vitis\\background_subtractor_mog2",
+    "directory": "D:\\design_project-code\\SmartSentry\\camera_fw\\vitis\\background_subtractor_mog2",
     "arguments": [
-      "C:\\Xilinx\\Vitis_HLS\\2024.1\\vcxx\\libexec\\clang++.exe",
+      "D:\\Xilinx\\Vitis\\2024.2\\vcxx\\libexec\\clang++.exe",
+      "--sysroot=D:\\Xilinx\\Vitis\\2024.2\\tps\\mingw\\10.0.0\\win64.o\\nt",
       "-fhls-tb",
-      "-hls-sim-headers-dir=C:\\Xilinx\\Vitis_HLS\\2024.1\\include",
-      "-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14",
+      "-hls-sim-headers-dir=D:\\Xilinx\\Vitis\\2024.2\\include",
+      "-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config",
+      "-ID:/Xilinx/Vitis_Libraries/vision/L1/include",
+      "-I",
+      "D:/OpenCV/install/include",
+      "-I",
+      "./",
+      "-D__SDSVHLS__",
+      "-std=c++14",
       "-c",
-      "C:\\Users\\georg\\vitis\\SmartSentry\\camera_fw\\vitis\\background_subtractor_mog2\\bg_sub_tb.cpp"
+      "D:\\design_project-code\\SmartSentry\\camera_fw\\vitis\\background_subtractor_mog2\\bg_sub_tb.cpp"
     ],
-    "file": "C:\\Users\\georg\\vitis\\SmartSentry\\camera_fw\\vitis\\background_subtractor_mog2\\bg_sub_tb.cpp"
+    "file": "D:\\design_project-code\\SmartSentry\\camera_fw\\vitis\\background_subtractor_mog2\\bg_sub_tb.cpp"
   }
 ]

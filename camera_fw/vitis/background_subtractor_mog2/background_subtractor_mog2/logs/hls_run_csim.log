@@ -1,16 +1,16 @@
-INFO: [vitis-run 60-1548] Creating build summary session with primary output D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/background_subtractor_mog2\background_subtractor_mog2.hlsrun_csim_summary, at 07/21/24 21:46:26
+INFO: [vitis-run 60-1548] Creating build summary session with primary output D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/background_subtractor_mog2\background_subtractor_mog2.hlsrun_csim_summary, at 10/05/24 16:00:17
 INFO: [vitis-run 82-31] Launching vitis_hls: vitis_hls -nolog -run csim -work_dir D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/background_subtractor_mog2 -config D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg -cmdlineconfig D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/background_subtractor_mog2/hls/config.cmdline
 
-****** Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2024.1 (64-bit)
-  **** SW Build 5069499 on May 21 2024
-  **** IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
-  **** SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
-  **** Start of session at: Sun Jul 21 21:46:28 2024
+****** Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2024.1.2 (64-bit)
+  **** SW Build 5096458 on Sep  5 2024
+  **** IP Build 5164407 on Fri Sep  6 08:18:11 MDT 2024
+  **** SharedData Build 5164864 on Thu Sep 05 13:09:09 MDT 2024
+  **** Start of session at: Sat Oct  5 16:00:19 2024
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 
 source D:/Xilinx/Vitis_HLS/2024.1/scripts/vitis_hls/hls.tcl -notrace
-INFO: [HLS 200-10] For user 'Pear' on host 'laptop-pear' (Windows NT_amd64 version 10.0) on Sun Jul 21 21:46:29 -0400 2024
+INFO: [HLS 200-10] For user 'Pear' on host 'laptop-pear' (Windows NT_amd64 version 10.0) on Sat Oct 05 16:00:20 -0400 2024
 INFO: [HLS 200-10] In directory 'D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2'
 INFO: [HLS 200-2005] Using work_dir D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/background_subtractor_mog2 
 INFO: [HLS 200-1505] Using default flow_target 'vivado'
@@ -37,32 +37,44 @@ INFO: [HLS 200-1465] Applying ini 'csim.code_analyzer=1' from D:/design_project-
 INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(5)
 INFO: [HLS 200-1465] Applying ini 'sim.ldflags=-L D:/OpenCV/install/x64/mingw/lib -lopencv_imgcodecs440 -lopencv_imgproc440 -lopencv_calib3d440 -lopencv_core440 -lopencv_highgui440 -lopencv_flann440 -lopencv_features2d440' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(11)
 INFO: [SIM 211-200] Executing Code Analyzer instead of classic HLS C simulation
-INFO: [SIM 211-200] Running executable
-values read 0
-1920x1080
-16
-calling cv subtract
-cv subtract done
-Size of img1 data buffer: 6220800
-Depth of img1: 0
-Size of img2 data buffer: 6220800
-Depth of img2: 0
-Size of hls_res data buffer: 6220800
-Size of xf_cv_subtract port: 1555200
-Bit depth of xf_cv_subtract: 2
-caling xf_cv_subtract
-xf_cv_subtract done
-	Minimum error in intensity = 0
-	Maximum error in intensity = 0
-	Percentage of pixels above error threshold = 0
-Test passed !
-Test passed !
-INFO: [SIM 211-200] Analyzing trace data
-INFO: [SIM 211-208] Running Code Analyzer
-Variable 'unnamed' unknown source VariableId 438 is not part of the design space!--
-
-WARNING: [SIM 211-200] Code Analyzer will not display the impact of 'tripcount' (Xilinx/Vitis_Libraries/vision/L1/include/common/xf_structs.hpp:1019:2) as the loop has been optimized out
-WARNING: [SIM 211-200] Xilinx/Vitis_Libraries/vision/L1/include/common/xf_structs.hpp:1023:2: Pragma 'tripcount' has been kept but may be incorrect: The maximum tripcount in the pragma (810) is less than the maximum dynamic tripcount computed for the loop (1555200)
-INFO: [SIM 211-210] Code Analyzer finished
-INFO: [HLS 200-112] Total CPU user time: 2 seconds. Total CPU system time: 1 seconds. Total elapsed time: 71.08 seconds; peak allocated memory: 176.016 MB.
-INFO: [vitis-run 60-791] Total elapsed time: 0h 1m 15s
+INFO: [SIM 211-200] Compiling source code bg_sub.cpp as hardware code with instrumentation
+INFO: [SIM 211-200] Compiling source code bg_sub_tb.cpp as test bench code with instrumentation
+INFO: [SIM 211-200] Compiling source code bg_sub.cpp as test bench code with instrumentation
+In file included from bg_sub.cpp:15:
+In file included from D:/Xilinx/Vitis_Libraries/vision/L1/include/common/xf_utility.hpp:23:
+D:/Xilinx/Vitis_Libraries/vision/L1/include/common/xf_video_mem.hpp:759:59: warning: 'factor' in '#pragma HLS array_reshape' is ignored [-Wextra-tokens]
+            #pragma HLS ARRAY_RESHAPE variable=val factor=RESHAPE_FACTOR  dim=1
+                                                          ^
+bg_sub.cpp:21:11: error: use of class template 'Mat' requires template arguments
+    const Mat* src;
+          ^
+D:/Xilinx/Vitis_Libraries/vision/L1/include/common/xf_structs.hpp:446:7: note: template is declared here
+class Mat {
+      ^
+bg_sub.cpp:22:5: error: use of class template 'Mat' requires template arguments
+    Mat* dst;
+    ^
+D:/Xilinx/Vitis_Libraries/vision/L1/include/common/xf_structs.hpp:446:7: note: template is declared here
+class Mat {
+      ^
+bg_sub.cpp:26:5: error: unknown type name 'uchar'; did you mean 'char'?
+    uchar* modesUsed0;
+    ^~~~~
+    char
+bg_sub.cpp:33:5: error: unknown type name 'uchar'; did you mean 'char'?
+    uchar shadowVal;
+    ^~~~~
+    char
+bg_sub.cpp:62:89: error: use of undeclared identifier 'img_in1'
+    xf::cv::Array2xfMat<INPUT_PTR_WIDTH, IN_TYPE, HEIGHT, WIDTH, NPPCX, XF_CV_DEPTH_IN>(img_in1, imgInput1);
+                                                                                        ^
+bg_sub.cpp:63:89: error: use of undeclared identifier 'img_in2'
+    xf::cv::Array2xfMat<INPUT_PTR_WIDTH, IN_TYPE, HEIGHT, WIDTH, NPPCX, XF_CV_DEPTH_IN>(img_in2, imgInput2);
+                                                                                        ^
+bg_sub.cpp:67:103: error: use of undeclared identifier 'img_out'
+    xf::cv::xfMat2Array<OUTPUT_PTR_WIDTH, OUT_TYPE, HEIGHT, WIDTH, NPPCX, XF_CV_DEPTH_OUT>(imgOutput, img_out);
+                                                                                                      ^
+1 warning and 7 errors generated.
+ERROR: [SIM 211-200] Code Analyzer execution failed. Consider running the classic C simulation instead by disabling the hls.csim.code_analyzer option in the config file.
+ERROR: Problem running csim: child process exited abnormally
+INFO: [HLS 200-112] Total CPU user time: 2 seconds. Total CPU system time: 1 seconds. Total elapsed time: 7.082 seconds; peak allocated memory: 155.168 MB.

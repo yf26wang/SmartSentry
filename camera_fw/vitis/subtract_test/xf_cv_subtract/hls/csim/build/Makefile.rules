@@ -390,9 +390,12 @@ $(ObjDir)/%.o: %.ll $(ObjDir)/.dir
 Extra.BCCPP.Flags += -emit-llvm -DAUTOPILOT_BC_SIM
 BCC.Flags = $(CPP.Flags) $(CompileCommonOpts) $(C.Flags) $(Extra.BCCPP.Flags)
 BCCXX.Flags = $(CPP.Flags) $(CompileCommonOpts) $(CXX.Flags) $(Extra.BCCPP.Flags)
-Compile.BCC   = $(AUTOPILOT_TOOL)/clang/bin/clang -hls $(BCC.Flags) -c -emit-llvm 
-Compile.BCCXX = $(AUTOPILOT_TOOL)/clang/bin/clang++ -hls $(BCCXX.Flags) -c -emit-llvm
-Compile.BCLD  = $(AUTOPILOT_TOOL)/clang/bin/llvm-ld -disable-inlining
+
+CLANGROOT := $(AUTOPILOT_TOOL)/clang-3.1
+
+Compile.BCC   = $(CLANGROOT)/bin/clang -hls $(BCC.Flags) -c -emit-llvm 
+Compile.BCCXX = $(CLANGROOT)/bin/clang++ -hls $(BCCXX.Flags) -c -emit-llvm
+Compile.BCLD  = $(CLANGROOT)/bin/llvm-ld -disable-inlining
 
 SOURCES_C.BC += $(wildcard *.c)
 OBJECTS_C.BC = $(SOURCES_C.BC:%.c=$(ObjDir)/%.bc)

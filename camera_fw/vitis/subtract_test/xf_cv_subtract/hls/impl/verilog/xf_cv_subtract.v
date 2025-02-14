@@ -1315,11 +1315,4 @@ assign xfMat2Array_32_16_1920_1080_1_2_1_U0_ap_continue = 1'b1;
 
 assign xfMat2Array_32_16_1920_1080_1_2_1_U0_ap_start = start_for_xfMat2Array_32_16_1920_1080_1_2_1_U0_empty_n;
 
-
-reg find_df_deadlock = 0;
-// synthesis translate_off
-`include "xf_cv_subtract_hls_deadlock_detector.vh"
-// synthesis translate_on
-
 endmodule //xf_cv_subtract
-

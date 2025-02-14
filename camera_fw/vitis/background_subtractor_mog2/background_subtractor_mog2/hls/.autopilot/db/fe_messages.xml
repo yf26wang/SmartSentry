@@ -1,0 +1,30 @@
+<xilinx:hls_fe_msgs>
+    <msg msg_groups="" msg_id="207-5541" msg_severity="WARNING" msg_loc="D:/Xilinx/Vitis_Libraries/vision/L1/include\common/xf_video_mem.hpp:759:47" msg_body="'factor' in '#pragma HLS array_reshape' is ignored">
+        <args ClangWarningOption="extra-tokens"/>
+    </msg>
+    <msg msg_groups="" msg_id="207-3595" msg_severity="ERROR" msg_loc="bg_sub.cpp:21:11" msg_body="use of class template 'Mat' requires template arguments">
+        <args/>
+    </msg>
+    <msg msg_groups="" msg_id="207-4520" msg_severity="INFO" msg_loc="D:/Xilinx/Vitis_Libraries/vision/L1/include\common/xf_structs.hpp:446:7" msg_body="template is declared here">
+        <args/>
+    </msg>
+    <msg msg_groups="" msg_id="207-3595" msg_severity="ERROR" msg_loc="bg_sub.cpp:22:5" msg_body="use of class template 'Mat' requires template arguments">
+        <args/>
+    </msg>
+    <msg msg_groups="" msg_id="207-3802" msg_severity="ERROR" msg_loc="bg_sub.cpp:26:5" msg_body="unknown type name 'uchar'; did you mean 'char'?">
+        <args/>
+    </msg>
+    <msg msg_groups="" msg_id="207-3802" msg_severity="ERROR" msg_loc="bg_sub.cpp:33:5" msg_body="unknown type name 'uchar'; did you mean 'char'?">
+        <args/>
+    </msg>
+    <msg msg_groups="" msg_id="207-3776" msg_severity="ERROR" msg_loc="bg_sub.cpp:62:60" msg_body="use of undeclared identifier 'img_in1'">
+        <args/>
+    </msg>
+    <msg msg_groups="" msg_id="207-3776" msg_severity="ERROR" msg_loc="bg_sub.cpp:63:63" msg_body="use of undeclared identifier 'img_in2'">
+        <args/>
+    </msg>
+    <msg msg_groups="" msg_id="207-3776" msg_severity="ERROR" msg_loc="bg_sub.cpp:67:74" msg_body="use of undeclared identifier 'img_out'">
+        <args/>
+    </msg>
+</xilinx:hls_fe_msgs>
+

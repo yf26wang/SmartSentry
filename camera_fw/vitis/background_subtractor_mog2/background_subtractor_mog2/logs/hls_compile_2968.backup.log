@@ -1,0 +1,51 @@
+INFO: [v++ 60-1548] Creating build summary session with primary output D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/background_subtractor_mog2\background_subtractor_mog2.hlscompile_summary, at 10/05/24 12:35:10
+INFO: [v++ 82-31] Launching vitis_hls: vitis_hls -nolog -run csynth -work_dir D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/background_subtractor_mog2 -config D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg -cmdlineconfig D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/background_subtractor_mog2/hls/config.cmdline
+
+****** Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2024.1 (64-bit)
+  **** SW Build 5069499 on May 21 2024
+  **** IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
+  **** SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
+  **** Start of session at: Sat Oct  5 12:35:13 2024
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source D:/Xilinx/Vitis_HLS/2024.1/scripts/vitis_hls/hls.tcl -notrace
+INFO: [HLS 200-10] For user 'Pear' on host 'laptop-pear' (Windows NT_amd64 version 10.0) on Sat Oct 05 12:35:14 -0400 2024
+INFO: [HLS 200-10] In directory 'D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2'
+INFO: [HLS 200-2005] Using work_dir D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/background_subtractor_mog2 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.1%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1465] Applying ini 'syn.file=bg_sub.hpp' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(14)
+INFO: [HLS 200-10] Adding design file 'D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.hpp' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.file=D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.cpp' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(15)
+INFO: [HLS 200-10] Adding design file 'D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.cflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(9)
+INFO: [HLS 200-1465] Applying ini 'syn.csimflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(10)
+INFO: [HLS 200-1465] Applying ini 'tb.file=D:\design_project-code\SmartSentry\camera_fw\vitis\subtract_test\captured_frames' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(16)
+INFO: [HLS 200-10] Adding test bench file 'D:/design_project-code/SmartSentry/camera_fw/vitis/subtract_test/captured_frames' to the project
+INFO: [HLS 200-1465] Applying ini 'tb.file=bg_sub_tb.cpp' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(17)
+INFO: [HLS 200-10] Adding test bench file 'D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub_tb.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'tb.cflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(12)
+INFO: [HLS 200-1465] Applying ini 'syn.top=bg_sub' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(7)
+INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(4)
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.1%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1465] Applying ini 'part=xc7z020clg400-1' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(1)
+INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-1'
+INFO: [HLS 200-1465] Applying ini 'csim.clean=0' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(13)
+INFO: [HLS 200-1465] Applying ini 'csim.code_analyzer=1' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(8)
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(5)
+INFO: [HLS 200-1465] Applying ini 'sim.ldflags=-L D:/OpenCV/install/x64/mingw/lib -lopencv_imgcodecs440 -lopencv_imgproc440 -lopencv_calib3d440 -lopencv_core440 -lopencv_highgui440 -lopencv_flann440 -lopencv_features2d440' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(11)
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 2 seconds. CPU system time: 1 seconds. Elapsed time: 3.028 seconds; current allocated memory: 155.336 MB.
+INFO: [HLS 200-10] Analyzing design file 'bg_sub.cpp' ... 
+WARNING: [HLS 207-5541] 'factor' in '#pragma HLS array_reshape' is ignored (D:/Xilinx/Vitis_Libraries/vision/L1/include\common/xf_video_mem.hpp:759:47)
+ERROR: [HLS 207-3595] use of class template 'Mat' requires template arguments (bg_sub.cpp:21:11)
+INFO: [HLS 207-4520] template is declared here (D:/Xilinx/Vitis_Libraries/vision/L1/include\common/xf_structs.hpp:446:7)
+ERROR: [HLS 207-3595] use of class template 'Mat' requires template arguments (bg_sub.cpp:22:5)
+ERROR: [HLS 207-3802] unknown type name 'uchar'; did you mean 'char'? (bg_sub.cpp:26:5)
+ERROR: [HLS 207-3802] unknown type name 'uchar'; did you mean 'char'? (bg_sub.cpp:33:5)
+ERROR: [HLS 207-3776] use of undeclared identifier 'img_in1' (bg_sub.cpp:62:60)
+ERROR: [HLS 207-3776] use of undeclared identifier 'img_in2' (bg_sub.cpp:63:63)
+ERROR: [HLS 207-3776] use of undeclared identifier 'img_out' (bg_sub.cpp:67:74)
+ERROR:  
+INFO: [HLS 200-112] Total CPU user time: 2 seconds. Total CPU system time: 1 seconds. Total elapsed time: 4.534 seconds; peak allocated memory: 157.496 MB.

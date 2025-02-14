@@ -1,4 +1,4 @@
-INFO-FLOW: Workspace D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/background_subtractor_mog2/hls opened at Sun Jul 21 21:44:41 -0400 2024
+INFO-FLOW: Workspace D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/background_subtractor_mog2/hls opened at Sat Oct 05 12:35:14 -0400 2024
 Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
 INFO: [HLS 200-1505] Using default flow_target 'vivado'
 Execute   apply_ini D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg 
@@ -42,7 +42,7 @@ DBG:HLSDevice: Trying to load device library: D:/Xilinx\Vitis_HLS\2024.1\lib\win
 DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: D:/Xilinx/Vivado/2024.1/data/parts/arch.xml
 DBG:HLSDevice: init success
 INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-1'
-Command       create_platform done; 1.165 sec.
+Command       create_platform done; 0.917 sec.
 Execute       source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
 Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
 Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
@@ -57,21 +57,157 @@ Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xf
 Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
 Execute       ap_part_info -name xc7z020-clg400-1 -data info 
 Execute       config_compile -quiet -complex-mul-dsp=0 
-Command     set_part done; 1.282 sec.
-Execute     send_msg_by_id INFO @200-1465@%s 'csim.clean=1' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(13) 
-INFO: [HLS 200-1465] Applying ini 'csim.clean=1' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(13)
-Execute     config_csim -clean=1 
+Command     set_part done; 1.016 sec.
+Execute     send_msg_by_id INFO @200-1465@%s 'csim.clean=0' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(13) 
+INFO: [HLS 200-1465] Applying ini 'csim.clean=0' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(13)
+Execute     config_csim -clean=0 
 Execute     send_msg_by_id INFO @200-1465@%s 'csim.code_analyzer=1' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(8) 
 INFO: [HLS 200-1465] Applying ini 'csim.code_analyzer=1' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(8)
 Execute     config_csim -code_analyzer=1 
 Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(5) 
 INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(5)
-Command     send_msg_by_id done; 0.421 sec.
+Command     send_msg_by_id done; 0.657 sec.
 Execute     config_export -format=ip_catalog 
 Execute     send_msg_by_id INFO @200-1465@%s 'sim.ldflags=-L D:/OpenCV/install/x64/mingw/lib -lopencv_imgcodecs440 -lopencv_imgproc440 -lopencv_calib3d440 -lopencv_core440 -lopencv_highgui440 -lopencv_flann440 -lopencv_features2d440' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(11) 
 INFO: [HLS 200-1465] Applying ini 'sim.ldflags=-L D:/OpenCV/install/x64/mingw/lib -lopencv_imgcodecs440 -lopencv_imgproc440 -lopencv_calib3d440 -lopencv_core440 -lopencv_highgui440 -lopencv_flann440 -lopencv_features2d440' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(11)
 Execute     config_sim -ldflags -L D:/OpenCV/install/x64/mingw/lib -lopencv_imgcodecs440 -lopencv_imgproc440 -lopencv_calib3d440 -lopencv_core440 -lopencv_highgui440 -lopencv_flann440 -lopencv_features2d440 
-Command   apply_ini done; 1.754 sec.
+Command   apply_ini done; 1.717 sec.
+Execute   apply_ini D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/background_subtractor_mog2/hls/config.cmdline 
+Execute   csynth_design 
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+INFO-FLOW: Running SLX 'csynth' proc: ::SLX::run_csynth
+Execute     elaborate -effort=medium -skip_syncheck=0 -keep_printf=0 -skip_cdt=0 -skip_transform=0 -ng=0 -g=0 -opt_fp=0 -from_csynth_design=1 
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 2 seconds. CPU system time: 1 seconds. Elapsed time: 3.028 seconds; current allocated memory: 155.336 MB.
+Execute       set_directive_top bg_sub -name=bg_sub 
+Execute       source D:/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/huddle.tcl 
+Execute       source D:/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/json2huddle.tcl 
+INFO: [HLS 200-10] Analyzing design file 'bg_sub.cpp' ... 
+INFO-FLOW: Compiling one TU...
+INFO-FLOW: Handling bg_sub.cpp as C++
+Execute       ap_part_info -name xc7z020-clg400-1 -data info 
+INFO-FLOW: Running: GCC PP 39
+INFO-FLOW: Source preprocessing
+INFO-FLOW: run_clang exec: D:/Xilinx/Vitis_HLS/2024.1/win64/tools/clang-3.9-csynth/bin/clang bg_sub.cpp -foptimization-record-file=D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/background_subtractor_mog2/hls/.autopilot/db/bg_sub.cpp.clang.diag.yml -mllvm -pass-remarks-missed=reflow|pasta|unroll -mllvm -pass-remarks=reflow|pasta|unroll|inline -fno-limit-debug-info --sysroot D:/Xilinx/Vitis_HLS/2024.1/tps/mingw/8.3.0/win64.o/nt -fhls -fno-exceptions -insert-hls-directive=D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/background_subtractor_mog2/hls/.autopilot/db/all.directive.json -E -ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -ID:/OpenCV/install/include -ID:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2 -D__SDSVHLS__ -std=c++14 -fno-math-errno -c -emit-llvm -mllvm -disable-llvm-optzns -Werror=implicit-function-declaration -Werror=implicit-hls-streams -Werror=return-type -Wpragmas -Wunused-parameter -Wdump-hls-pragmas -Wno-error=dump-hls-pragmas -hls-clock-period=10 -fno-threadsafe-statics -fno-use-cxa-atexit -target fpga64-xilinx-mingw32 -fno-threadsafe-statics -fno-use-cxa-atexit -D__VITIS_HLS__ -DAESL_SYN -D__SYNTHESIS__ -D__HLS_SYN__ -I D:/Xilinx/Vitis_HLS/2024.1/common/technology/autopilot -I D:/Xilinx/Vitis_HLS/2024.1/common/technology/autopilot/ap_sysc -include etc/autopilot_ssdm_op.h -D__DSP48E1__ -I /usr/include/x86_64-linux-gnu -o D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/background_subtractor_mog2/hls/.autopilot/db/bg_sub.pp.0.cpp {-hls-platform-db-name=D:/Xilinx\Vitis_HLS\2024.1\common/technology\xilinx/common/platform.db} -hls-platform-name=zynq_slow -device-resource-info=BRAM_280.000000_DSP_220.000000_FF_106400.000000_LUT_53200.000000_SLICE_13300.000000_URAM_0.000000 -device-name-info=xc7z020clg400-1 > D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/background_subtractor_mog2/hls/.autopilot/db/bg_sub.cpp.clang.out.log 2> D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/background_subtractor_mog2/hls/.autopilot/db/bg_sub.cpp.clang.err.log
+INFO-FLOW: Done: GCC PP 39 time: 0.5 seconds per iteration
+INFO-FLOW: Source syntax check for synthesis
+INFO-FLOW: run_clang exec: D:/Xilinx/Vitis_HLS/2024.1/win64/tools/clang-3.9-csynth/bin/clang -foptimization-record-file=D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/background_subtractor_mog2/hls/.autopilot/db/clang.diag.yml -mllvm -pass-remarks-missed=reflow|pasta|unroll -mllvm -pass-remarks=reflow|pasta|unroll|inline -fsyntax-only -fhls -target fpga64-xilinx-linux-gnu D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/background_subtractor_mog2/hls/.autopilot/db/bg_sub.pp.0.cpp {-hls-platform-db-name=D:/Xilinx\Vitis_HLS\2024.1\common/technology\xilinx/common/platform.db} -hls-platform-name=zynq_slow -device-resource-info=BRAM_280.000000_DSP_220.000000_FF_106400.000000_LUT_53200.000000_SLICE_13300.000000_URAM_0.000000 -device-name-info=xc7z020clg400-1 > D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/background_subtractor_mog2/hls/.autopilot/db/clang.out.log 2> D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/background_subtractor_mog2/hls/.autopilot/db/clang.err.log
+WARNING: [HLS 207-5541] 'factor' in '#pragma HLS array_reshape' is ignored (D:/Xilinx/Vitis_Libraries/vision/L1/include\common/xf_video_mem.hpp:759:47)
+ERROR: [HLS 207-3595] use of class template 'Mat' requires template arguments (bg_sub.cpp:21:11)
+INFO: [HLS 207-4520] template is declared here (D:/Xilinx/Vitis_Libraries/vision/L1/include\common/xf_structs.hpp:446:7)
+ERROR: [HLS 207-3595] use of class template 'Mat' requires template arguments (bg_sub.cpp:22:5)
+ERROR: [HLS 207-3802] unknown type name 'uchar'; did you mean 'char'? (bg_sub.cpp:26:5)
+ERROR: [HLS 207-3802] unknown type name 'uchar'; did you mean 'char'? (bg_sub.cpp:33:5)
+ERROR: [HLS 207-3776] use of undeclared identifier 'img_in1' (bg_sub.cpp:62:60)
+ERROR: [HLS 207-3776] use of undeclared identifier 'img_in2' (bg_sub.cpp:63:63)
+ERROR: [HLS 207-3776] use of undeclared identifier 'img_out' (bg_sub.cpp:67:74)
+INFO-FLOW: Error in clang_39_open_source : 
+INFO-FLOW: Caught error in elaborate:  
+    while executing
+"ap_compile_CCPP $srcf $skip_transform CFLAGS $skip_cdt $objdir $is_xip"
+    (procedure "AP::ap_compile_one_tu_39" line 53)
+    invoked from within
+"AP::ap_compile_one_tu_39 $srcfile $skip_transform $dbgInfo $skip_cdt "$cflags""
+    ("foreach" body line 10)
+    invoked from within
+"foreach fentry $dut_files {
+        #puts "file: $fentry"
+        set fatt [lindex $fentry 1]
+        array set opt $fatt
+        set srcfile $opt(nam..."
+    (procedure "AP::compile_dut_files_39" line 18)
+    invoked from within
+"AP::compile_dut_files_39 $dut_files $dbgInfo $skip_cdt $skip_transform"
+    (procedure "AP::compile" line 108)
+    invoked from within
+"AP::compile 1 $skip_cdt $skip_transform"
+    (procedure "ap_internal_elaborate" line 83)
+    invoked from within
+"ap_internal_elaborate "
+Command     elaborate done; error code: 2; 1.519 sec.
+INFO-FLOW: Caught error in csynth_design:  
+    while executing
+"ap_internal_csynth_design "
+Command   csynth_design done; error code: 2; 1.61 sec.
+Execute   close_project 
+Execute     close_solution 
+Execute       cleanup_all 
+Execute       cleanup_all 
+INFO-FLOW: Workspace D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/background_subtractor_mog2/hls opened at Sat Oct 05 16:00:20 -0400 2024
+Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Execute   apply_ini D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=bg_sub.hpp' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(14) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=bg_sub.hpp' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(14)
+Execute     add_files D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.hpp 
+INFO: [HLS 200-10] Adding design file 'D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.hpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.cpp' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(15) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.cpp' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(15)
+Execute     add_files D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.cpp 
+INFO: [HLS 200-10] Adding design file 'D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.cflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(9) 
+INFO: [HLS 200-1465] Applying ini 'syn.cflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(9)
+Execute     add_files * -appendflags -cflags -ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -ID:/OpenCV/install/include -ID:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2 -D__SDSVHLS__ -std=c++14 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.csimflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(10) 
+INFO: [HLS 200-1465] Applying ini 'syn.csimflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(10)
+Execute     add_files * -appendflags -csimflags -ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -ID:/OpenCV/install/include -ID:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2 -D__SDSVHLS__ -std=c++14 
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=D:\design_project-code\SmartSentry\camera_fw\vitis\subtract_test\captured_frames' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(16) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=D:\design_project-code\SmartSentry\camera_fw\vitis\subtract_test\captured_frames' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(16)
+Execute     add_files -tb D:\design_project-code\SmartSentry\camera_fw\vitis\subtract_test\captured_frames 
+INFO: [HLS 200-10] Adding test bench file 'D:/design_project-code/SmartSentry/camera_fw/vitis/subtract_test/captured_frames' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=bg_sub_tb.cpp' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(17) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=bg_sub_tb.cpp' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(17)
+Execute     add_files -tb D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub_tb.cpp 
+INFO: [HLS 200-10] Adding test bench file 'D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub_tb.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.cflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(12) 
+INFO: [HLS 200-1465] Applying ini 'tb.cflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(12)
+Execute     add_files -tb * -appendflags -cflags -ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -ID:/OpenCV/install/include -ID:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2 -D__SDSVHLS__ -std=c++14 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=bg_sub' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(7) 
+INFO: [HLS 200-1465] Applying ini 'syn.top=bg_sub' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(7)
+Execute     set_top bg_sub 
+Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vivado' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(4) 
+INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(4)
+Execute     send_msg_by_id INFO @200-1505@%s%s  vivado 
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Execute     send_msg_by_id INFO @200-1465@%s 'part=xc7z020clg400-1' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(1) 
+INFO: [HLS 200-1465] Applying ini 'part=xc7z020clg400-1' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(1)
+Execute     set_part xc7z020clg400-1 
+Execute       create_platform xc7z020clg400-1 -board  
+DBG:HLSDevice: Trying to load device library: D:/Xilinx\Vitis_HLS\2024.1\lib\win64.o\xv_hlsvwrap.dll
+DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: D:/Xilinx/Vivado/2024.1/data/parts/arch.xml
+DBG:HLSDevice: init success
+INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-1'
+Command       create_platform done; 0.866 sec.
+Execute       source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
+Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
+Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
+Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
+Execute           source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
+Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
+Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
+Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
+Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
+Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
+Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
+Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
+Execute       ap_part_info -name xc7z020-clg400-1 -data info 
+Execute       config_compile -quiet -complex-mul-dsp=0 
+Command     set_part done; 0.969 sec.
+Execute     send_msg_by_id INFO @200-1465@%s 'csim.clean=0' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(13) 
+INFO: [HLS 200-1465] Applying ini 'csim.clean=0' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(13)
+Execute     config_csim -clean=0 
+Execute     send_msg_by_id INFO @200-1465@%s 'csim.code_analyzer=1' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(8) 
+INFO: [HLS 200-1465] Applying ini 'csim.code_analyzer=1' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(8)
+Execute     config_csim -code_analyzer=1 
+Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(5) 
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(5)
+Execute     config_export -format=ip_catalog 
+Execute     send_msg_by_id INFO @200-1465@%s 'sim.ldflags=-L D:/OpenCV/install/x64/mingw/lib -lopencv_imgcodecs440 -lopencv_imgproc440 -lopencv_calib3d440 -lopencv_core440 -lopencv_highgui440 -lopencv_flann440 -lopencv_features2d440' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(11) 
+INFO: [HLS 200-1465] Applying ini 'sim.ldflags=-L D:/OpenCV/install/x64/mingw/lib -lopencv_imgcodecs440 -lopencv_imgproc440 -lopencv_calib3d440 -lopencv_core440 -lopencv_highgui440 -lopencv_flann440 -lopencv_features2d440' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(11)
+Command     send_msg_by_id done; 0.963 sec.
+Execute     config_sim -ldflags -L D:/OpenCV/install/x64/mingw/lib -lopencv_imgcodecs440 -lopencv_imgproc440 -lopencv_calib3d440 -lopencv_core440 -lopencv_highgui440 -lopencv_flann440 -lopencv_features2d440 
+Command   apply_ini done; 1.976 sec.
 Execute   apply_ini D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/background_subtractor_mog2/hls/config.cmdline 
 Execute   csim_design 
 Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
@@ -88,283 +224,7 @@ INFO-FLOW: Caught error in csim_design: Problem running csim: child process exit
     (procedure "ap_internal_csim_design" line 104)
     invoked from within
 "ap_internal_csim_design "
-Command   csim_design done; error code: 2; 0.609 sec.
-Execute   close_project 
-Execute     close_solution 
-Execute       cleanup_all 
-Execute       cleanup_all 
-INFO-FLOW: Workspace D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/background_subtractor_mog2/hls opened at Sun Jul 21 21:45:02 -0400 2024
-Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
-INFO: [HLS 200-1505] Using default flow_target 'vivado'
-Execute   apply_ini D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg 
-Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=bg_sub.hpp' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(14) 
-INFO: [HLS 200-1465] Applying ini 'syn.file=bg_sub.hpp' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(14)
-Execute     add_files D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.hpp 
-INFO: [HLS 200-10] Adding design file 'D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.hpp' to the project
-Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.cpp' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(15) 
-INFO: [HLS 200-1465] Applying ini 'syn.file=D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.cpp' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(15)
-Execute     add_files D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.cpp 
-INFO: [HLS 200-10] Adding design file 'D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.cpp' to the project
-Execute     send_msg_by_id INFO @200-1465@%s 'syn.cflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(9) 
-INFO: [HLS 200-1465] Applying ini 'syn.cflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(9)
-Execute     add_files * -appendflags -cflags -ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -ID:/OpenCV/install/include -ID:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2 -D__SDSVHLS__ -std=c++14 
-Execute     send_msg_by_id INFO @200-1465@%s 'syn.csimflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(10) 
-INFO: [HLS 200-1465] Applying ini 'syn.csimflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(10)
-Execute     add_files * -appendflags -csimflags -ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -ID:/OpenCV/install/include -ID:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2 -D__SDSVHLS__ -std=c++14 
-Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=D:\design_project-code\SmartSentry\camera_fw\vitis\subtract_test\captured_frames' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(16) 
-INFO: [HLS 200-1465] Applying ini 'tb.file=D:\design_project-code\SmartSentry\camera_fw\vitis\subtract_test\captured_frames' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(16)
-Execute     add_files -tb D:\design_project-code\SmartSentry\camera_fw\vitis\subtract_test\captured_frames 
-INFO: [HLS 200-10] Adding test bench file 'D:/design_project-code/SmartSentry/camera_fw/vitis/subtract_test/captured_frames' to the project
-Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=bg_sub_tb.cpp' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(17) 
-INFO: [HLS 200-1465] Applying ini 'tb.file=bg_sub_tb.cpp' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(17)
-Execute     add_files -tb D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub_tb.cpp 
-INFO: [HLS 200-10] Adding test bench file 'D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub_tb.cpp' to the project
-Execute     send_msg_by_id INFO @200-1465@%s 'tb.cflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(12) 
-INFO: [HLS 200-1465] Applying ini 'tb.cflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(12)
-Execute     add_files -tb * -appendflags -cflags -ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -ID:/OpenCV/install/include -ID:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2 -D__SDSVHLS__ -std=c++14 
-Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=bg_sub' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(7) 
-INFO: [HLS 200-1465] Applying ini 'syn.top=bg_sub' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(7)
-Execute     set_top bg_sub 
-Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vivado' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(4) 
-INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(4)
-Execute     send_msg_by_id INFO @200-1505@%s%s  vivado 
-INFO: [HLS 200-1505] Using flow_target 'vivado'
-Execute     send_msg_by_id INFO @200-1465@%s 'part=xc7z020clg400-1' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(1) 
-INFO: [HLS 200-1465] Applying ini 'part=xc7z020clg400-1' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(1)
-Execute     set_part xc7z020clg400-1 
-Execute       create_platform xc7z020clg400-1 -board  
-DBG:HLSDevice: Trying to load device library: D:/Xilinx\Vitis_HLS\2024.1\lib\win64.o\xv_hlsvwrap.dll
-DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: D:/Xilinx/Vivado/2024.1/data/parts/arch.xml
-DBG:HLSDevice: init success
-INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-1'
-Command       create_platform done; 1.174 sec.
-Execute       source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
-Execute           source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
-Execute       ap_part_info -name xc7z020-clg400-1 -data info 
-Execute       config_compile -quiet -complex-mul-dsp=0 
-Command     set_part done; 1.276 sec.
-Execute     send_msg_by_id INFO @200-1465@%s 'csim.clean=0' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(13) 
-INFO: [HLS 200-1465] Applying ini 'csim.clean=0' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(13)
-Execute     config_csim -clean=0 
-Execute     send_msg_by_id INFO @200-1465@%s 'csim.code_analyzer=1' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(8) 
-INFO: [HLS 200-1465] Applying ini 'csim.code_analyzer=1' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(8)
-Execute     config_csim -code_analyzer=1 
-Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(5) 
-INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(5)
-Execute     config_export -format=ip_catalog 
-Execute     send_msg_by_id INFO @200-1465@%s 'sim.ldflags=-L D:/OpenCV/install/x64/mingw/lib -lopencv_imgcodecs440 -lopencv_imgproc440 -lopencv_calib3d440 -lopencv_core440 -lopencv_highgui440 -lopencv_flann440 -lopencv_features2d440' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(11) 
-INFO: [HLS 200-1465] Applying ini 'sim.ldflags=-L D:/OpenCV/install/x64/mingw/lib -lopencv_imgcodecs440 -lopencv_imgproc440 -lopencv_calib3d440 -lopencv_core440 -lopencv_highgui440 -lopencv_flann440 -lopencv_features2d440' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(11)
-Command     send_msg_by_id done; 0.626 sec.
-Execute     config_sim -ldflags -L D:/OpenCV/install/x64/mingw/lib -lopencv_imgcodecs440 -lopencv_imgproc440 -lopencv_calib3d440 -lopencv_core440 -lopencv_highgui440 -lopencv_flann440 -lopencv_features2d440 
-Command   apply_ini done; 1.961 sec.
-Execute   apply_ini D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/background_subtractor_mog2/hls/config.cmdline 
-Execute   csim_design 
-Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
-Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
-Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
-INFO-FLOW: Running SLX 'csim' proc: ::SLX::run_csim
-INFO-FLOW: ::SLX::run_csim failed: child process exited abnormally
-INFO-FLOW: Caught error in csim_design: Problem running csim: child process exited abnormally
-    while executing
-"error "Problem running $stage: $result""
-    (procedure "::AP::hls_slx_hook" line 54)
-    invoked from within
-"::AP::hls_slx_hook csim $config_value_dict replace_flow"
-    (procedure "ap_internal_csim_design" line 104)
-    invoked from within
-"ap_internal_csim_design "
-Command   csim_design done; error code: 2; 4.736 sec.
-Execute   close_project 
-Execute     close_solution 
-Execute       cleanup_all 
-Execute       cleanup_all 
-INFO-FLOW: Workspace D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/background_subtractor_mog2/hls opened at Sun Jul 21 21:45:39 -0400 2024
-Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
-INFO: [HLS 200-1505] Using default flow_target 'vivado'
-Execute   apply_ini D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg 
-Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=bg_sub.hpp' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(14) 
-INFO: [HLS 200-1465] Applying ini 'syn.file=bg_sub.hpp' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(14)
-Execute     add_files D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.hpp 
-INFO: [HLS 200-10] Adding design file 'D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.hpp' to the project
-Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.cpp' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(15) 
-INFO: [HLS 200-1465] Applying ini 'syn.file=D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.cpp' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(15)
-Execute     add_files D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.cpp 
-INFO: [HLS 200-10] Adding design file 'D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.cpp' to the project
-Execute     send_msg_by_id INFO @200-1465@%s 'syn.cflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(9) 
-INFO: [HLS 200-1465] Applying ini 'syn.cflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(9)
-Execute     add_files * -appendflags -cflags -ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -ID:/OpenCV/install/include -ID:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2 -D__SDSVHLS__ -std=c++14 
-Execute     send_msg_by_id INFO @200-1465@%s 'syn.csimflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(10) 
-INFO: [HLS 200-1465] Applying ini 'syn.csimflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(10)
-Execute     add_files * -appendflags -csimflags -ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -ID:/OpenCV/install/include -ID:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2 -D__SDSVHLS__ -std=c++14 
-Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=D:\design_project-code\SmartSentry\camera_fw\vitis\subtract_test\captured_frames' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(16) 
-INFO: [HLS 200-1465] Applying ini 'tb.file=D:\design_project-code\SmartSentry\camera_fw\vitis\subtract_test\captured_frames' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(16)
-Execute     add_files -tb D:\design_project-code\SmartSentry\camera_fw\vitis\subtract_test\captured_frames 
-INFO: [HLS 200-10] Adding test bench file 'D:/design_project-code/SmartSentry/camera_fw/vitis/subtract_test/captured_frames' to the project
-Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=bg_sub_tb.cpp' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(17) 
-INFO: [HLS 200-1465] Applying ini 'tb.file=bg_sub_tb.cpp' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(17)
-Execute     add_files -tb D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub_tb.cpp 
-INFO: [HLS 200-10] Adding test bench file 'D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub_tb.cpp' to the project
-Execute     send_msg_by_id INFO @200-1465@%s 'tb.cflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(12) 
-INFO: [HLS 200-1465] Applying ini 'tb.cflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(12)
-Execute     add_files -tb * -appendflags -cflags -ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -ID:/OpenCV/install/include -ID:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2 -D__SDSVHLS__ -std=c++14 
-Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=bg_sub' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(7) 
-INFO: [HLS 200-1465] Applying ini 'syn.top=bg_sub' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(7)
-Execute     set_top bg_sub 
-Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vivado' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(4) 
-INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(4)
-Execute     send_msg_by_id INFO @200-1505@%s%s  vivado 
-INFO: [HLS 200-1505] Using flow_target 'vivado'
-Execute     send_msg_by_id INFO @200-1465@%s 'part=xc7z020clg400-1' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(1) 
-INFO: [HLS 200-1465] Applying ini 'part=xc7z020clg400-1' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(1)
-Execute     set_part xc7z020clg400-1 
-Execute       create_platform xc7z020clg400-1 -board  
-DBG:HLSDevice: Trying to load device library: D:/Xilinx\Vitis_HLS\2024.1\lib\win64.o\xv_hlsvwrap.dll
-DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: D:/Xilinx/Vivado/2024.1/data/parts/arch.xml
-DBG:HLSDevice: init success
-INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-1'
-Command       create_platform done; 1.154 sec.
-Execute       source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
-Execute           source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
-Execute       ap_part_info -name xc7z020-clg400-1 -data info 
-Execute       config_compile -quiet -complex-mul-dsp=0 
-Command     set_part done; 1.262 sec.
-Execute     send_msg_by_id INFO @200-1465@%s 'csim.clean=0' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(13) 
-INFO: [HLS 200-1465] Applying ini 'csim.clean=0' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(13)
-Execute     config_csim -clean=0 
-Execute     send_msg_by_id INFO @200-1465@%s 'csim.code_analyzer=1' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(8) 
-INFO: [HLS 200-1465] Applying ini 'csim.code_analyzer=1' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(8)
-Execute     config_csim -code_analyzer=1 
-Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(5) 
-INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(5)
-Command     send_msg_by_id done; 0.561 sec.
-Execute     config_export -format=ip_catalog 
-Execute     send_msg_by_id INFO @200-1465@%s 'sim.ldflags=-L D:/OpenCV/install/x64/mingw/lib -lopencv_imgcodecs440 -lopencv_imgproc440 -lopencv_calib3d440 -lopencv_core440 -lopencv_highgui440 -lopencv_flann440 -lopencv_features2d440' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(11) 
-INFO: [HLS 200-1465] Applying ini 'sim.ldflags=-L D:/OpenCV/install/x64/mingw/lib -lopencv_imgcodecs440 -lopencv_imgproc440 -lopencv_calib3d440 -lopencv_core440 -lopencv_highgui440 -lopencv_flann440 -lopencv_features2d440' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(11)
-Execute     config_sim -ldflags -L D:/OpenCV/install/x64/mingw/lib -lopencv_imgcodecs440 -lopencv_imgproc440 -lopencv_calib3d440 -lopencv_core440 -lopencv_highgui440 -lopencv_flann440 -lopencv_features2d440 
-Command   apply_ini done; 1.863 sec.
-Execute   apply_ini D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/background_subtractor_mog2/hls/config.cmdline 
-Execute   csim_design 
-Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
-Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
-Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
-INFO-FLOW: Running SLX 'csim' proc: ::SLX::run_csim
-INFO-FLOW: ::SLX::run_csim failed: child process exited abnormally
-INFO-FLOW: Caught error in csim_design: Problem running csim: child process exited abnormally
-    while executing
-"error "Problem running $stage: $result""
-    (procedure "::AP::hls_slx_hook" line 54)
-    invoked from within
-"::AP::hls_slx_hook csim $config_value_dict replace_flow"
-    (procedure "ap_internal_csim_design" line 104)
-    invoked from within
-"ap_internal_csim_design "
-Command   csim_design done; error code: 2; 23.349 sec.
-Execute   close_project 
-Execute     close_solution 
-Execute       cleanup_all 
-Execute       cleanup_all 
-INFO-FLOW: Workspace D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/background_subtractor_mog2/hls opened at Sun Jul 21 21:46:29 -0400 2024
-Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
-INFO: [HLS 200-1505] Using default flow_target 'vivado'
-Execute   apply_ini D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg 
-Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=bg_sub.hpp' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(14) 
-INFO: [HLS 200-1465] Applying ini 'syn.file=bg_sub.hpp' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(14)
-Execute     add_files D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.hpp 
-INFO: [HLS 200-10] Adding design file 'D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.hpp' to the project
-Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.cpp' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(15) 
-INFO: [HLS 200-1465] Applying ini 'syn.file=D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.cpp' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(15)
-Execute     add_files D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.cpp 
-INFO: [HLS 200-10] Adding design file 'D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub.cpp' to the project
-Execute     send_msg_by_id INFO @200-1465@%s 'syn.cflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(9) 
-INFO: [HLS 200-1465] Applying ini 'syn.cflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(9)
-Execute     add_files * -appendflags -cflags -ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -ID:/OpenCV/install/include -ID:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2 -D__SDSVHLS__ -std=c++14 
-Execute     send_msg_by_id INFO @200-1465@%s 'syn.csimflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(10) 
-INFO: [HLS 200-1465] Applying ini 'syn.csimflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(10)
-Execute     add_files * -appendflags -csimflags -ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -ID:/OpenCV/install/include -ID:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2 -D__SDSVHLS__ -std=c++14 
-Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=D:\design_project-code\SmartSentry\camera_fw\vitis\subtract_test\captured_frames' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(16) 
-INFO: [HLS 200-1465] Applying ini 'tb.file=D:\design_project-code\SmartSentry\camera_fw\vitis\subtract_test\captured_frames' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(16)
-Execute     add_files -tb D:\design_project-code\SmartSentry\camera_fw\vitis\subtract_test\captured_frames 
-INFO: [HLS 200-10] Adding test bench file 'D:/design_project-code/SmartSentry/camera_fw/vitis/subtract_test/captured_frames' to the project
-Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=bg_sub_tb.cpp' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(17) 
-INFO: [HLS 200-1465] Applying ini 'tb.file=bg_sub_tb.cpp' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(17)
-Execute     add_files -tb D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub_tb.cpp 
-INFO: [HLS 200-10] Adding test bench file 'D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/bg_sub_tb.cpp' to the project
-Execute     send_msg_by_id INFO @200-1465@%s 'tb.cflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(12) 
-INFO: [HLS 200-1465] Applying ini 'tb.cflags=-ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -I D:/OpenCV/install/include -I ./ -D__SDSVHLS__ -std=c++14' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(12)
-Execute     add_files -tb * -appendflags -cflags -ID:/Xilinx/Vitis_Libraries/vision/L1/examples/remap/config -ID:/Xilinx/Vitis_Libraries/vision/L1/include -ID:/OpenCV/install/include -ID:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2 -D__SDSVHLS__ -std=c++14 
-Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=bg_sub' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(7) 
-INFO: [HLS 200-1465] Applying ini 'syn.top=bg_sub' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(7)
-Execute     set_top bg_sub 
-Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vivado' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(4) 
-INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(4)
-Execute     send_msg_by_id INFO @200-1505@%s%s  vivado 
-INFO: [HLS 200-1505] Using flow_target 'vivado'
-Execute     send_msg_by_id INFO @200-1465@%s 'part=xc7z020clg400-1' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(1) 
-INFO: [HLS 200-1465] Applying ini 'part=xc7z020clg400-1' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(1)
-Execute     set_part xc7z020clg400-1 
-Execute       create_platform xc7z020clg400-1 -board  
-DBG:HLSDevice: Trying to load device library: D:/Xilinx\Vitis_HLS\2024.1\lib\win64.o\xv_hlsvwrap.dll
-DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: D:/Xilinx/Vivado/2024.1/data/parts/arch.xml
-DBG:HLSDevice: init success
-INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-1'
-Command       create_platform done; 1.145 sec.
-Execute       source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
-Execute           source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
-Execute         source D:/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
-Execute       ap_part_info -name xc7z020-clg400-1 -data info 
-Execute       config_compile -quiet -complex-mul-dsp=0 
-Command     set_part done; 1.25 sec.
-Execute     send_msg_by_id INFO @200-1465@%s 'csim.clean=0' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(13) 
-INFO: [HLS 200-1465] Applying ini 'csim.clean=0' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(13)
-Execute     config_csim -clean=0 
-Execute     send_msg_by_id INFO @200-1465@%s 'csim.code_analyzer=1' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(8) 
-INFO: [HLS 200-1465] Applying ini 'csim.code_analyzer=1' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(8)
-Execute     config_csim -code_analyzer=1 
-Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(5) 
-INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(5)
-Command     send_msg_by_id done; 0.54 sec.
-Execute     config_export -format=ip_catalog 
-Execute     send_msg_by_id INFO @200-1465@%s 'sim.ldflags=-L D:/OpenCV/install/x64/mingw/lib -lopencv_imgcodecs440 -lopencv_imgproc440 -lopencv_calib3d440 -lopencv_core440 -lopencv_highgui440 -lopencv_flann440 -lopencv_features2d440' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(11) 
-INFO: [HLS 200-1465] Applying ini 'sim.ldflags=-L D:/OpenCV/install/x64/mingw/lib -lopencv_imgcodecs440 -lopencv_imgproc440 -lopencv_calib3d440 -lopencv_core440 -lopencv_highgui440 -lopencv_flann440 -lopencv_features2d440' from D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/hls_config.cfg(11)
-Execute     config_sim -ldflags -L D:/OpenCV/install/x64/mingw/lib -lopencv_imgcodecs440 -lopencv_imgproc440 -lopencv_calib3d440 -lopencv_core440 -lopencv_highgui440 -lopencv_flann440 -lopencv_features2d440 
-Command   apply_ini done; 1.828 sec.
-Execute   apply_ini D:/design_project-code/SmartSentry/camera_fw/vitis/background_subtractor_mog2/background_subtractor_mog2/hls/config.cmdline 
-Execute   csim_design 
-Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
-Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
-Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
-INFO-FLOW: Running SLX 'csim' proc: ::SLX::run_csim
-INFO-FLOW: SLX proc replaces csim
-Command   csim_design done; 68.122 sec.
+Command   csim_design done; error code: 2; 3.957 sec.
 Execute   close_project 
 Execute     close_solution 
 Execute       cleanup_all 

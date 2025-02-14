@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Messages>
+	<Message severity="INFO" prefix="[HLS 200-111]" key="HLS_111_966" tag="RUNTIME" content="Finished File checks and directory preparation: CPU user time: 2 seconds. CPU system time: 1 seconds. Elapsed time: 3.028 seconds; current allocated memory: 155.336 MB." resolution=""/>
+	<Message severity="INFO" prefix="[HLS 200-10]" key="HLS_10_1312" tag="" content="Analyzing design file &apos;bg_sub.cpp&apos; ..." resolution=""/>
+	<Message severity="WARNING" prefix="[HLS 207-5541]" key="HLS 207-5541" tag="" content="&apos;factor&apos; in &apos;#pragma HLS array_reshape&apos; is ignored (D:/Xilinx/Vitis_Libraries/vision/L1/include\common/xf_video_mem.hpp:759:47)" resolution=""/>
+	<Message severity="ERROR" prefix="[HLS 207-3595]" key="HLS 207-3595" tag="" content="use of class template &apos;Mat&apos; requires template arguments (bg_sub.cpp:21:11)" resolution=""/>
+	<Message severity="INFO" prefix="[HLS 207-4520]" key="HLS 207-4520" tag="" content="template is declared here (D:/Xilinx/Vitis_Libraries/vision/L1/include\common/xf_structs.hpp:446:7)" resolution=""/>
+	<Message severity="ERROR" prefix="[HLS 207-3595]" key="HLS 207-3595" tag="" content="use of class template &apos;Mat&apos; requires template arguments (bg_sub.cpp:22:5)" resolution=""/>
+	<Message severity="ERROR" prefix="[HLS 207-3802]" key="HLS 207-3802" tag="" content="unknown type name &apos;uchar&apos;; did you mean &apos;char&apos;? (bg_sub.cpp:26:5)" resolution=""/>
+	<Message severity="ERROR" prefix="[HLS 207-3802]" key="HLS 207-3802" tag="" content="unknown type name &apos;uchar&apos;; did you mean &apos;char&apos;? (bg_sub.cpp:33:5)" resolution=""/>
+	<Message severity="ERROR" prefix="[HLS 207-3776]" key="HLS 207-3776" tag="" content="use of undeclared identifier &apos;img_in1&apos; (bg_sub.cpp:62:60)" resolution=""/>
+	<Message severity="ERROR" prefix="[HLS 207-3776]" key="HLS 207-3776" tag="" content="use of undeclared identifier &apos;img_in2&apos; (bg_sub.cpp:63:63)" resolution=""/>
+	<Message severity="ERROR" prefix="[HLS 207-3776]" key="HLS 207-3776" tag="" content="use of undeclared identifier &apos;img_out&apos; (bg_sub.cpp:67:74)" resolution=""/>
+</Messages>

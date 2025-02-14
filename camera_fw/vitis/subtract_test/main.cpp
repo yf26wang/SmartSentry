@@ -13,6 +13,7 @@
 int main () { 
     //Establish an initial return value. 0 = success
     int ret=0;
+    std::cout << "values read 1" << std::endl;
 
     std::string img1_n = "./captured_frames/frame_6000.jpg";
     std::string img2_n = "./captured_frames/frame_12000.jpg";
