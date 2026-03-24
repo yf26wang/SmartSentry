@@ -7,7 +7,18 @@ with open("img.txt") as f:
 
 print(imgBytes)
 
+i = 0
 for imgByte in imgBytes:
     if len(imgByte) > 0:
-        outputImg.write((int(imgByte, 16)).to_bytes(1, "little"))
+        num = (int(imgByte, 16))
+        # print(num)
+        if i == 20:
+            num = num ^ 0x01
+            # if imgByte == "0xFE":
+            #     print(imgByte)
+            #     print(num)
+        byte = num.to_bytes(1, "little")
+        outputImg.write(byte)
+    
+    i+=1
 outputImg.close()

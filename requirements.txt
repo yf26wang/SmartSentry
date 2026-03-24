@@ -11,3 +11,4 @@ tf-keras
 keyboard
 ultralytics
 face-recognition
+requests
